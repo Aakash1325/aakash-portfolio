@@ -278,3 +278,41 @@ dialog img{max-height:75dvh;margin:auto;object-fit:contain}
 .video-control{width:108px}
 
 .implementation-notes{padding-block:0 var(--s5)}.implementation-notes .inline{display:flex;width:fit-content}
+
+/* Short entrances start from a readable state and preserve the document layout. */
+@keyframes heading-entrance {
+  from { transform: translateY(7px); }
+  to { transform: translateY(0); }
+}
+@keyframes accent-entrance {
+  from { transform: scaleX(.35); }
+  to { transform: scaleX(1); }
+}
+@keyframes panel-entrance {
+  from { opacity: .94; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .allow-motion :is(.hero h1, .case-head h1, .section-enter) {
+    animation: heading-entrance var(--image) var(--ease);
+  }
+  .allow-motion .hero-role span {
+    transform-origin: left center;
+    animation: accent-entrance var(--reveal) var(--ease);
+  }
+  .allow-motion .site-nav.open nav,
+  .allow-motion details[open] > :is(nav, .orbit-stage, .implementation-notes),
+  .allow-motion dialog[open] {
+    animation: panel-entrance var(--hover) var(--ease);
+  }
+  .allow-motion summary svg, .allow-motion .button svg {
+    transition: transform var(--hover) var(--ease);
+  }
+  .allow-motion .button:active { transform: translateY(1px) scale(.985); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .allow-motion .button:hover:not(:active) { transform: translateY(-2px); }
+  .allow-motion .button[download]:is(:hover, :focus-visible) svg { transform: translateY(2px); }
+  .allow-motion .case-link svg { transition: transform var(--hover) var(--ease); }
+  .allow-motion :is(.card a, .next-card):is(:hover, :focus-visible) .case-link svg { transform: translateX(3px); }
+}
