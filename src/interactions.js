@@ -150,12 +150,25 @@
     ripple.style.left=event.clientX-9+'px';ripple.style.top=event.clientY-9+'px';
     ripple.getAnimations().forEach(a=>a.cancel());ripple.animate([{opacity:.7,transform:'scale(.4)'},{opacity:0,transform:'scale(1.8)'}],{duration:300});
   },{passive:true});
-  if('IntersectionObserver' in window && Element.prototype.animate){
-    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-      if(!entry.isIntersecting)return;observer.unobserve(entry.target);
-      if(!reduced.matches && !navigator.connection?.saveData)entry.target.animate([{transform:'translateY(8px)'},{transform:'translateY(0)'}],{duration:560,easing:'cubic-bezier(.22,1,.36,1)'});
-    }),{threshold:.12});
-    all('.section-head,.portrait-pair,.opening-figure figcaption').forEach(node=>observer.observe(node));
+  // Keep the reading surface visible before, during and after an entrance.
+  function updateMotionPreference() {
+    document.documentElement.classList.toggle('allow-motion', !reduced.matches && !navigator.connection?.saveData);
+  }
+  updateMotionPreference();
+  reduced.addEventListener('change', updateMotionPreference);
+  navigator.connection?.addEventListener('change', updateMotionPreference);
+
+  if ('IntersectionObserver' in window) {
+    const sections = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        sections.unobserve(entry.target);
+        if (document.documentElement.classList.contains('allow-motion')) {
+          entry.target.classList.add('section-enter');
+        }
+      }
+    }, {threshold: 0.15});
+    all('main section h2, .portrait-pair').forEach(element => sections.observe(element));
   }
   all('[data-year]').forEach(node=>node.textContent=new Date().getFullYear());
 })();
