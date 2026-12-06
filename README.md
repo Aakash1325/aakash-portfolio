@@ -1,14 +1,28 @@
-# Aakash P — Portfolio
+# Aakash P · Product Designer
 
-Published at https://aakash1325.github.io/aakash-portfolio/ using GitHub Pages from `main`, repository root.
+Static portfolio and six case studies for GitHub Pages. The homepage, navigation, six project links, recruiting résumé and full case narratives render without client-side JavaScript.
 
-The generated HTML, CSS and JavaScript are committed, so Pages requires no build service. The page is rendered in advance and uses a small JavaScript file for project details, scroll reveals and clipboard feedback.
+## Edit and build
 
-To edit and rebuild:
+Use Node.js 20 or later and run `npm run build` from the repository root. The build needs no package installation or network connection. Commit the source and the generated HTML, CSS, JavaScript, robots file and sitemap together. A second build should produce the same files.
 
-1. Install Node.js 22 or newer and run `npm install`.
-2. Edit `src/page.tsx`, `src/styles.css` or `src/interactions.js`.
-3. Run `npm run build`.
-4. Commit source and generated `index.html`, `styles.css`, `script.js`.
+| Change | Source |
+|---|---|
+| Homepage, timeline and project cards | `src/home.js` |
+| Personal links, shared navigation, icons, structured head | `src/layout.js` |
+| Case content, ownership, delivery status and project order | `src/case-studies.js` |
+| Case layout, chapter anchors and approved screenshot annotations | `scripts/case-pages.mjs` |
+| Layout, color, spacing, typography, focus and responsive tokens | `src/styles.css` |
+| Menu, video, clipboard, gallery and optional orbit | `src/interactions.js` |
+| Optimized public imagery, local fonts and licenses | `assets/portfolio/` |
+| Recruiting PDF | `resume/Aakash_Resume.pdf` |
 
-Images are in `profile/` and `project-covers/`. The current one-page A4 résumé is `resume/Aakash_P_Resume.pdf`. All assets use paths compatible with the repository's GitHub Pages URL.
+Keep both older PDF filenames synchronized with the canonical file when replacing a résumé. Existing application emails may still use those direct links. Validate PDF text selection, personal details and links when replacing the document.
+
+## Review and release
+
+Open the portfolio under the repository subpath and follow an anchor from the homepage, an internal project link from a case, and the résumé link. Test the mobile menu with Escape and Tab, reduced motion and data saving, and keyboard access to the case image viewer. Use the project URLs in the sitemap as the smoke-test inventory.
+
+GitHub Pages serves the committed root of `main`. Review the redesign branch and merge only after deployment approval. After Pages completes, independently fetch the live homepage, all six case URLs, the current résumé and at least one versioned asset. Check the deployed title, project classifications and PDF against the approved commit. On a release issue, revert the merge through a reviewable change and verify the Pages build again.
+
+Only approved product visuals belong in the public repository. FITTEX’s public website and selected ERP contributions have different ownership scopes. NutaLink uses its approved landing-page image. Kamblis and Toodhu are collaborative work. Preserve the concept labels on FlyingRoots and Parking Spot.
