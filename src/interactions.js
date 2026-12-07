@@ -118,28 +118,6 @@
     if (!link) return;
     const target=document.querySelector(link.hash);toc.open=false;target.tabIndex=-1;target.focus({preventScroll:true});
   });
-  const orbit=one('#explorations .orbit');
-  if(orbit){
-    const control=orbit.querySelector('.orbit-control');
-    const nodes=orbit.querySelectorAll('.orbit-stage a');
-    const fine=matchMedia('(hover: hover) and (pointer:fine)');
-    let position=0;
-    function layoutOrbit(){
-      const enabled=!mobile.matches && fine.matches && !reduced.matches && !navigator.connection?.saveData;
-      orbit.classList.toggle('enhanced',enabled);
-      control.hidden=!enabled;
-      if (!enabled || !orbit.open) return;
-      const radius=Math.min(320,orbit.clientWidth*.32);
-      nodes.forEach((a,i)=>{
-        const angle=2*Math.PI*(i+position)/nodes.length;
-        a.style.setProperty('--x',Math.cos(angle)*radius+'px');a.style.setProperty('--y',Math.sin(angle)*106+'px');
-      });
-    }
-    orbit.addEventListener('toggle',layoutOrbit);
-    control.addEventListener('click',event=>{const button=event.target.closest('[data-turn]');if(button){position+=Number(button.dataset.turn);layoutOrbit();}});
-    reduced.addEventListener('change',layoutOrbit);fine.addEventListener('change',layoutOrbit);
-    window.addEventListener('resize',layoutOrbit,{passive:true});layoutOrbit();
-  }
   // A single pointer ripple on a deliberate press, without trails across reading text.
   const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
   let ripple;
@@ -180,7 +158,7 @@
       '.section-head', '.card', '.skill-grid article',
       '#approach .split > div', '.steps > li', '.portrait-pair',
       '.about-grid > div + div', '#experience > .wrap > h2',
-      '.timeline > li', '.education', '.contact .wrap > *',
+      '.timeline > li', '.education', '.credentials', '.contact .wrap > *',
       '.case-head > *', '.opening-figure', '.story section > *',
       '.next-project .wrap', '.footer .wrap'
     ].join(', '));
