@@ -139,17 +139,9 @@ svg{flex:none;vertical-align:middle}
 .skill-grid article{background:var(--surface);border:var(--rule);padding:var(--s6);border-radius:12px;display:flex;flex-direction:column;align-items:flex-start;gap:var(--s3)}
 .skill-grid article>svg{color:var(--accent);width:24px;height:24px;margin-bottom:8px}
 .skill-grid h3{font-size:1.25rem}.skill-grid .inline{margin-top:auto}
-.orbit{border-block:var(--rule);margin-top:var(--s8);padding-block:4px}
 summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;color:var(--ink);font-weight:600}
 summary::-webkit-details-marker{display:none}
 details[open]>summary svg{transform:rotate(45deg)}
-.orbit-stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s3);padding:var(--s5)}
-.orbit-stage a{display:flex;align-items:center;gap:12px;min-height:48px;font-size:var(--label);font-weight:600;text-decoration:none;color:var(--ink)}
-.orbit-stage img{width:70px;aspect-ratio:16/10;object-fit:contain}
-.orbit.enhanced[open] .orbit-stage{position:relative;display:block;height:360px;margin:auto;max-width:900px;background:radial-gradient(ellipse at center,transparent 44%,var(--line) 44.4%,transparent 45%)}
-.orbit.enhanced .orbit-stage a{position:absolute;top:50%;left:50%;width:120px;display:grid;justify-items:center;gap:4px;transform:translate(-50%,-50%) translate(var(--x),var(--y));transition:transform 450ms var(--ease)}
-.orbit.enhanced .orbit-stage img{width:96px}
-.orbit-control{display:flex;justify-content:center;gap:var(--s3);padding:0 0 var(--s5)}
 .split,.about-grid,.story-layout{display:grid;grid-template-columns:repeat(var(--grid),minmax(0,1fr));gap:var(--gap)}
 .split>div{grid-column:span 5}.split>div p{margin-top:var(--s5);max-width:34ch}
 .steps{grid-column:7/-1;list-style:none;counter-reset:step;padding:0;border-top:var(--rule)}
@@ -273,7 +265,6 @@ dialog img{max-height:75dvh;margin:auto;object-fit:contain}
  .split,.about-grid,.story-layout{display:block}.steps{margin-top:24px}.portrait-pair{max-width:480px;margin-bottom:24px}
  .timeline>li{display:block;padding:0 0 32px 20px}.timeline>li:before{left:3px}.timeline>li:after{left:0}.timeline h3{margin-top:4px}
  .contact{padding-block:56px}.footer{padding-block:24px}.footer .wrap,.next-project>.wrap{align-items:start;flex-direction:column}
- .orbit-stage{grid-template-columns:1fr 1fr;padding:12px 0}.orbit-stage a{flex-direction:column;align-items:start}
  .case-head{padding-block:24px}.facts{grid-template-columns:1fr 1fr;gap:12px}.facts div:first-child{grid-column:1/-1}.case-identity{font-size:var(--label)}
  .screen-mat{padding:16px}.story-layout{margin-block:32px 56px}.contents{position:static;max-width:none;margin-bottom:32px}
  .contents .desktop-contents{display:none}.mobile-contents{display:block;border-block:var(--rule)}.mobile-contents nav{padding-bottom:12px}
@@ -282,7 +273,7 @@ dialog img{max-height:75dvh;margin:auto;object-fit:contain}
 }
 @media(max-width:359px){:root{--padding:16px}.hero .button{font-size:var(--caption);padding-inline:10px}.site-nav nav{flex-wrap:wrap}.site-nav .nav-inner{gap:4px}.monogram{width:25px;height:25px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media print{.site-nav,.hero-rail,.orbit,.contents,.next-project,.footer,dialog{display:none!important}.hero{min-height:auto}.hero-copy{max-width:none}.wrap{width:100%}.band,.case-head{padding-block:16px}.story-layout,.story{display:block}.hero-poster,.hero-video{display:none}}
+@media print{.site-nav,.hero-rail,.contents,.next-project,.footer,dialog{display:none!important}.hero{min-height:auto}.hero-copy{max-width:none}.wrap{width:100%}.band,.case-head{padding-block:16px}.story-layout,.story{display:block}.hero-poster,.hero-video{display:none}}
 .site-nav nav a,.footer nav a,.project-index a,.inline,.backlink{min-inline-size:44px}
 @media(max-width:760px){.site-nav:not(.has-menu).on-film{position:absolute}}
 .video-control{width:108px;background:var(--forest)}
@@ -322,7 +313,7 @@ dialog img{max-height:75dvh;margin:auto;object-fit:contain}
  .allow-motion .art-enter::before{animation:wave-drift 4800ms linear both}
  .allow-motion .reveal-in{animation:content-reveal 700ms var(--ease) both;animation-delay:var(--reveal-delay,0ms)}
  .allow-motion .hero-role span{transform-origin:left center;animation:accent-entrance 800ms var(--ease)}
- .allow-motion .site-nav.open nav,.allow-motion details[open]>:is(nav,.orbit-stage,.implementation-notes),.allow-motion dialog[open]{animation:panel-entrance 320ms var(--ease)}
+ .allow-motion .site-nav.open nav,.allow-motion details[open]>:is(nav,.implementation-notes),.allow-motion dialog[open]{animation:panel-entrance 320ms var(--ease)}
  .allow-motion :is(summary svg,.button svg,.video-control,.menu-toggle,.hero-rail a){transition:transform var(--hover) var(--ease),background var(--hover),color var(--hover)}
  .allow-motion .button:active,.allow-motion .video-control:active,.allow-motion .menu-toggle:active{transform:translateY(1px) scale(.98)}
  .allow-motion .reveal-in>svg{animation:icon-settle 800ms var(--ease) both;animation-delay:var(--reveal-delay,0ms)}
@@ -377,3 +368,28 @@ dialog img{max-height:75dvh;margin:auto;object-fit:contain}
  .shooting-sky h2{max-width:22ch}
 }
 @media print{.starfield,.star-control{display:none!important}#approach .split > div{position:static}}
+
+/* A centered career narrative, with consistent text rhythm. */
+body{font-kerning:normal;letter-spacing:normal}
+h2{letter-spacing:-.02em}h3{letter-spacing:-.01em}
+#experience .timeline{max-width:720px;text-align:center;margin-top:48px}
+#experience .timeline>li{display:block;padding:0 0 32px;margin-bottom:32px;border-bottom:var(--rule)}
+#experience .timeline>li:last-child{margin-bottom:0;border-bottom:0}
+#experience .timeline>li:before,#experience .timeline>li:after{display:none}
+#experience .timeline .date{display:block;margin-bottom:12px;font-variant-numeric:tabular-nums}
+#experience .timeline h3{margin:0;line-height:1.35}
+#experience .timeline .job{margin:8px 0 16px}
+#experience .timeline ul{list-style:none;padding:0;margin:0 auto;max-width:64ch;line-height:1.65}
+#experience .timeline ul li+li{margin-top:8px}
+#experience .education{row-gap:24px;padding-top:32px}
+.credentials{border-top:var(--rule);margin-top:40px;padding-top:32px;text-align:center}
+.credentials h2{font-size:var(--project)}
+.credentials ul{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.credentials h3{font-size:var(--small)}
+.credentials p{font-size:var(--label);margin:8px auto}
+.credentials a{display:inline-flex;align-items:center;gap:6px;min-height:44px}
+@media(max-width:760px){
+ #experience .timeline{margin-top:32px}
+ #experience .timeline>li{padding-bottom:24px;margin-bottom:24px}
+ .credentials ul{grid-template-columns:1fr;gap:24px}
+}
