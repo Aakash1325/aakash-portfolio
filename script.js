@@ -150,25 +150,52 @@
     ripple.style.left=event.clientX-9+'px';ripple.style.top=event.clientY-9+'px';
     ripple.getAnimations().forEach(a=>a.cancel());ripple.animate([{opacity:.7,transform:'scale(.4)'},{opacity:0,transform:'scale(1.8)'}],{duration:300});
   },{passive:true});
-  // Keep the reading surface visible before, during and after an entrance.
+  // Reveal small reading groups once, without holding a whole section offscreen.
+  const connection = navigator.connection;
+  const motionArt = all('.motion-art');
   function updateMotionPreference() {
-    document.documentElement.classList.toggle('allow-motion', !reduced.matches && !navigator.connection?.saveData);
+    const allowed = !reduced.matches && !connection?.saveData;
+    document.documentElement.classList.toggle('allow-motion', allowed);
+    if (!allowed) {
+      all('.reveal-in').forEach(element => element.classList.remove('reveal-in'));
+      motionArt.forEach(element => element.classList.remove('art-enter'));
+    }
   }
   updateMotionPreference();
   reduced.addEventListener('change', updateMotionPreference);
-  navigator.connection?.addEventListener('change', updateMotionPreference);
+  connection?.addEventListener('change', updateMotionPreference);
 
   if ('IntersectionObserver' in window) {
-    const sections = new IntersectionObserver(entries => {
+    const reveals = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        sections.unobserve(entry.target);
+        reveals.unobserve(entry.target);
         if (document.documentElement.classList.contains('allow-motion')) {
-          entry.target.classList.add('section-enter');
+          entry.target.classList.add('reveal-in');
         }
       }
-    }, {threshold: 0.15});
-    all('main section h2, .portrait-pair').forEach(element => sections.observe(element));
+    }, {threshold: 0.08});
+    const groups = all([
+      '.hero-copy > *', '.overview h2', '.overview .wrap > div',
+      '.section-head', '.card', '.skill-grid article',
+      '#approach .split > div', '.steps > li', '.portrait-pair',
+      '.about-grid > div + div', '#experience > .wrap > h2',
+      '.timeline > li', '.education', '.contact .wrap > *',
+      '.case-head > *', '.opening-figure', '.story section > *',
+      '.next-project .wrap', '.footer .wrap'
+    ].join(', '));
+    groups.forEach(element => reveals.observe(element));
+    all('.hero-copy, .cards, .skill-grid, .education, .contact .wrap').forEach(group => {
+      [...group.children].forEach((element,index) => element.style.setProperty('--reveal-delay', Math.min(index,3)*65+'ms'));
+    });
+    const artwork = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        artwork.unobserve(entry.target);
+        if (document.documentElement.classList.contains('allow-motion')) entry.target.classList.add('art-enter');
+      }
+    }, {threshold:0.12});
+    motionArt.forEach(element => artwork.observe(element));
   }
   all('[data-year]').forEach(node=>node.textContent=new Date().getFullYear());
 })();
