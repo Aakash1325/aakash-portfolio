@@ -336,3 +336,44 @@ dialog img{max-height:75dvh;margin:auto;object-fit:contain}
  .allow-motion .skill-grid article:hover{border-color:#9cae9f;box-shadow:0 8px 28px rgb(22 24 22 / .04)}
 }
 @media print{.motion-art::before{display:none}.reveal-in{animation:none!important;opacity:1!important;transform:none!important}}
+
+/* Center the career story and closing contact area on the page. */
+#experience > .wrap{max-width:960px}
+#experience > .wrap > h2{text-align:center}
+#experience .timeline{max-width:850px;margin-inline:auto}
+#experience .education{text-align:center;grid-template-columns:1fr 1fr}
+#experience .education h2{grid-column:1/-1}
+#experience .education p{margin-inline:auto}
+.contact.shooting-sky{position:relative;isolation:isolate;overflow:clip;text-align:center;background:linear-gradient(180deg,#10261e,#07120e)}
+.shooting-sky .wrap{position:relative}
+.shooting-sky h2{max-width:24ch;margin-inline:auto}
+.shooting-sky .wrap > p:first-of-type{margin-inline:auto}
+.shooting-sky .actions,.shooting-sky .social{justify-content:center}
+.shooting-sky .star-control{margin-top:24px;min-height:44px;font-size:var(--caption);padding:8px 14px}
+.footer .wrap{flex-direction:column;align-items:center;text-align:center}
+.footer nav{justify-content:center}
+.starfield{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mask-image:radial-gradient(ellipse at center,rgba(0,0,0,.18) 0%,#000 78%)}
+.star-dot{fill:#fff;opacity:var(--star-opacity)}
+.shooting-star{opacity:0}
+@keyframes star-shoot{
+ 0%{transform:translate(0,0);opacity:0}
+ 6%,82%{opacity:.8}
+ 100%{transform:translate(var(--star-dx),var(--star-dy));opacity:0}
+}
+@keyframes star-twinkle{
+ 0%,100%{opacity:var(--star-opacity)}
+ 50%{opacity:calc(var(--star-opacity) * .25)}
+}
+@media(prefers-reduced-motion:no-preference){
+ .allow-motion .star-dot{animation:star-twinkle var(--twinkle-time) ease-in-out var(--twinkle-delay) infinite;animation-play-state:paused}
+ .allow-motion .shooting-star{animation:star-shoot var(--star-duration) cubic-bezier(.4,0,.7,1) var(--star-delay) both;animation-play-state:paused}
+ .allow-motion .stars-running :is(.star-dot,.shooting-star){animation-play-state:running}
+}
+@media(min-width:761px){
+ #approach .split > div{position:sticky;top:calc(var(--nav) + 40px);align-self:start}
+}
+@media(max-width:760px){
+ #experience .education{grid-template-columns:1fr}
+ .shooting-sky h2{max-width:22ch}
+}
+@media print{.starfield,.star-control{display:none!important}#approach .split > div{position:static}}
