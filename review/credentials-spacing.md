@@ -6,13 +6,13 @@
 - [x] Add Applied AI Foundations and Agents and Workflows with public credential destinations, December 2026.
 - [x] Add professional availability wording for freelance and full-time Product Designer / UI/UX opportunities.
 - [x] Center portfolio experience dates, employers, roles and descriptions, with consistent spacing.
-- [x] Center résumé identity and role headers; retain readable left-aligned descriptions within equal page margins.
+- [x] Left-align all résumé content, including identity and role headers; retain readable left-aligned descriptions within equal page margins.
 - [x] Normalize website body tracking and soften heading tracking.
 - [x] Remove redundant orbit markup, styles and JavaScript; preserve all six project cards and project-index links.
 - [x] Preserve all other existing copy, employers, dates, contribution statements and case study content.
 - [x] Rebuild one-page A4 résumé with embedded fonts and clickable links; retain compatibility download names.
 - [x] Complete responsive, accessibility and final visual checks: 42 layouts at 320–1920px, 14 axe scans with no violations, centered geometry, unchanged existing text, credential reveal, stars pause and résumé download. One-page A4 PDF with 12 working link annotations and verified text bounds.
-- [ ] Publish after approval and verify public deployment.
+- [ ] Publish after approval and verify public deployment. User approved deployment with left-aligned résumé on December 7, 2026.
 
 ## Credential evidence
 Issuer notifications from OpenAI via Accredible confirmed course completion and passing assessments:

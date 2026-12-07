@@ -16,12 +16,12 @@ W,H=A4; M=40; width=W-2*M; y=H-34
 out=ROOT/'resume/Aakash_Resume.pdf';c=canvas.Canvas(str(out),pagesize=A4)
 c.setTitle('Aakash P | Product Designer');c.setAuthor('Aakash P')
 styles={
- 'name':ParagraphStyle('name',fontName='Heading',fontSize=27,leading=32,alignment=1,textColor=HexColor('#17261e')),
- 'role':ParagraphStyle('role',fontName='Body',fontSize=14,leading=18,alignment=1,textColor=HexColor('#246b51')),
- 'contact':ParagraphStyle('contact',fontName='Body',fontSize=8.8,leading=12,alignment=1,textColor=HexColor('#33483d')),
+ 'name':ParagraphStyle('name',fontName='Heading',fontSize=27,leading=32,alignment=0,textColor=HexColor('#17261e')),
+ 'role':ParagraphStyle('role',fontName='Body',fontSize=14,leading=18,alignment=0,textColor=HexColor('#246b51')),
+ 'contact':ParagraphStyle('contact',fontName='Body',fontSize=8.8,leading=12,alignment=0,textColor=HexColor('#33483d')),
  'body':ParagraphStyle('body',fontName='Body',fontSize=9.6,leading=13,textColor=HexColor('#1c2b23')),
  'small':ParagraphStyle('small',fontName='Body',fontSize=8.8,leading=12,textColor=HexColor('#33483d')),
- 'center':ParagraphStyle('center',fontName='Body',fontSize=9.6,leading=13,alignment=1,textColor=HexColor('#1c2b23')),
+ 'left':ParagraphStyle('left',fontName='Body',fontSize=9.6,leading=13,alignment=0,textColor=HexColor('#1c2b23')),
  'heading':ParagraphStyle('heading',fontName='Heading',fontSize=12,leading=16,textColor=HexColor('#17261e')),
 }
 def p(text,style='body',gap=4,indent=0):
@@ -35,12 +35,12 @@ def section(text):
 
 def role(title,date,company):
  global y
- p('<b>'+title+'</b>','center',2);p(company,'center',2);p(date,'center',5)
+ p('<b>'+title+'</b>','left',2);p(company,'left',2);p(date,'left',5)
 def link(text,url):return '<link href="'+url+'" color="#246b51"><u>'+text+'</u></link>'
 base='https://aakash1325.github.io/aakash-portfolio/'
 p('Aakash P','name',3)
 p('Product Designer','role',8)
-p('Coimbatore, India &nbsp; '+link('aakashh.contact@gmail.com','mailto:aakashh.contact@gmail.com')+' &nbsp; '+link('+91 63816 59522','tel:+916381659522'),'center',3)
+p('Coimbatore, India &nbsp; '+link('aakashh.contact@gmail.com','mailto:aakashh.contact@gmail.com')+' &nbsp; '+link('+91 63816 59522','tel:+916381659522'),'left',3)
 p(link('Portfolio · aakash1325.github.io/aakash-portfolio',base)+' &nbsp; '+link('LinkedIn · designeraakash01','https://www.linkedin.com/in/designeraakash01/'),'contact',10)
 p('I design the screens apparel and trade teams use to read reports, manage billing, and find suppliers. I map the decisions behind each task, prototype them in Figma, and work with developers through delivery.',gap=5)
 p('Open to freelance engagements and full-time Product Designer or UI/UX opportunities where I can contribute and grow.','small',2)
