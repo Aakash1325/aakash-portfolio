@@ -38,7 +38,7 @@ export function documentPage({title,description,path='',image='og.png',schema,co
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FAFAF9">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="${home?'profile':'article'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base+image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="${prefix}favicon.svg"><link rel="preload" as="font" href="${prefix}assets/portfolio/instrument.woff2" type="font/woff2" crossorigin>
+<link rel="icon" href="${prefix}favicon.svg"><link rel="preload" as="font" href="${prefix}assets/portfolio/spectral-medium.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${prefix}styles.css?v=${version}"><script defer src="${prefix}script.js?v=${version}"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head><body class="${home?'home':'case'}">${header(prefix,home)}${content}${footer(prefix,home)}</body></html>\n`;
 }
