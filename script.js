@@ -49,9 +49,33 @@
   const isHome = document.body.classList.contains('home');
   const anchors = isHome ? all('#main-nav [data-section]') : all('.contents a');
   const sections = [...new Set(anchors.map(a=>document.getElementById(a.hash.slice(1))))].filter(Boolean);
+
+  const heroSequence = one('[data-hero-sequence]');
+  const heroStage = heroSequence?.querySelector('.hero-stage');
+  const heroPreviews = heroSequence ? [...heroSequence.querySelectorAll('.parallax-preview')] : [];
+  heroSequence?.classList.add('is-scroll-driven');
+
+  function updateHeroScroll() {
+    if (!heroStage || !document.documentElement.classList.contains('allow-motion')) return;
+    const bounds = heroSequence.getBoundingClientRect();
+    if (bounds.bottom < 0 || bounds.top > innerHeight) return;
+    const stickyTop = header.offsetHeight + 12;
+    const distance = Math.max(1, bounds.height - heroStage.offsetHeight);
+    const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / distance));
+    const inset = 1 - Math.min(1, progress / 0.72);
+    heroStage.style.setProperty('--hero-inset-x', (inset * 17) + '%');
+    heroStage.style.setProperty('--hero-inset-y', (inset * 9) + '%');
+    heroStage.style.setProperty('--hero-zoom', 1 + inset * 0.18);
+    heroStage.style.setProperty('--hero-opacity', 1 - Math.max(0, progress - 0.78) * 1.8);
+    heroPreviews.forEach((preview, index) => {
+      const offset = index === 0 ? 30 - progress * 84 : -32 + progress * 66;
+      preview.style.setProperty('--parallax-y', offset + 'px');
+    });
+  }
   let scheduled = false;
   function updateScroll() {
     scheduled = false;
+    updateHeroScroll();
     if (isHome) header.classList.toggle('scrolled',window.scrollY > 48);
     const line = header.getBoundingClientRect().height + 56;
     const active = sections.filter(s=>s.getBoundingClientRect().top <= line).at(-1);
@@ -61,6 +85,7 @@
     }
   }
   window.addEventListener('scroll',() => { if (!scheduled) { scheduled=true;requestAnimationFrame(updateScroll); } },{passive:true});
+  window.addEventListener('resize', updateScroll, {passive:true});
   updateScroll();
   const copy = one('[data-copy]');
   if (copy) {
@@ -113,6 +138,7 @@
       all('.reveal-in').forEach(element => element.classList.remove('reveal-in'));
       motionArt.forEach(element => element.classList.remove('art-enter'));
     }
+    updateHeroScroll();
   }
   updateMotionPreference();
   reduced.addEventListener('change', updateMotionPreference);
@@ -129,7 +155,7 @@
       }
     }, {threshold: 0.08});
     const groups = all([
-      '.hero-copy > *', '.hero-showcase', '.overview h2', '.overview .wrap > div',
+      '.hero-copy > *', '.overview h2', '.overview .wrap > div',
       '.section-head', '.card', '.skill-grid article',
       '#approach .split > div', '.steps > li', '.portrait-pair',
       '.about-grid > div + div', '#experience > .wrap > h2',
@@ -149,6 +175,59 @@
       }
     }, {threshold:0.12});
     motionArt.forEach(element => artwork.observe(element));
+  }
+  // Adapted from Animata Shooting Stars by Sudha Shrestha. See assets/portfolio/animata-LICENSE.txt.
+  const starfield = one('[data-starfield]');
+  if (starfield) {
+    const sky = starfield.closest('.shooting-sky');
+    const trails = starfield.querySelector('.star-trails');
+    const starControl = sky.querySelector('.star-control');
+    let visible = !('IntersectionObserver' in window);
+    let paused = false;
+    const rand = (min,max) => min + Math.random() * (max-min);
+    function makeStar(firstRun = false) {
+      const {width,height} = starfield.getBoundingClientRect();
+      const angle = rand(15,31);
+      const radians = angle * Math.PI / 180;
+      const length = rand(60,160);
+      const margin = length + 48;
+      const travel = Math.hypot(width,height) + margin * 2;
+      const fromTop = Math.random() < width / (width+height);
+      const x = fromTop ? rand(-.15*width,.85*width) : -margin;
+      const y = fromTop ? -margin : rand(-.15*height,.6*height);
+      const thickness = rand(1,2);
+      const accent = ['main','main','main','blue','violet'][Math.floor(Math.random()*5)];
+      const group = document.createElementNS('http://www.w3.org/2000/svg','g');
+      group.setAttribute('transform',`translate(${x} ${y})`);
+      group.innerHTML = `<g class="shooting-star" style="--star-dx:${Math.cos(radians)*travel}px;--star-dy:${Math.sin(radians)*travel}px;--star-duration:${rand(2.6,4.2)}s;--star-delay:${rand(0,firstRun?4:2)}s"><g transform="rotate(${angle})"><rect x="${-length}" y="${-thickness/2}" width="${length}" height="${thickness}" rx="1" fill="url(#footer-star-${accent})"/><circle r="6" fill="url(#footer-star-glow)"/><circle r="1.5" fill="white"/></g></g>`;
+      return group;
+    }
+    function syncStars() {
+      const allowed = !reduced.matches && !connection?.saveData;
+      starControl.hidden = !allowed;
+      sky.classList.toggle('stars-running',allowed && visible && !paused && !document.hidden);
+      if (!allowed) trails.replaceChildren();
+      else if (!trails.childElementCount) {
+        const count = Math.min(12,Math.max(6,Math.round(sky.clientWidth/150)));
+        trails.append(...Array.from({length:count},()=>makeStar(true)));
+      }
+    }
+    trails.addEventListener('animationend',event => {
+      if (event.animationName === 'star-shoot') event.target.parentElement.replaceWith(makeStar());
+    });
+    starControl.addEventListener('click',()=>{
+      paused = !paused;
+      starControl.setAttribute('aria-pressed',String(paused));
+      starControl.querySelector('.button-label').textContent = paused ? 'Play stars' : 'Pause stars';
+      syncStars();
+    });
+    reduced.addEventListener('change',syncStars);
+    connection?.addEventListener('change',syncStars);
+    document.addEventListener('visibilitychange',syncStars);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncStars();}).observe(sky);
+    }
+    syncStars();
   }
   all('[data-year]').forEach(node=>node.textContent=new Date().getFullYear());
 })();
