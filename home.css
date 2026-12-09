@@ -101,7 +101,6 @@
 }
 @media(prefers-reduced-motion:no-preference){
  .allow-motion .home .reveal-in{animation-duration:750ms}
- .allow-motion .home .hero-copy .reveal-in{animation-duration:550ms}
  .allow-motion .home .secondary:hover:not(:active){transform:none}
 }
 @media(prefers-reduced-motion:reduce){.home .outline-side{transition:none!important}}
@@ -131,90 +130,149 @@
 }
 
 
-/* The sticky sequence hands off to the introduction in normal document flow. */
+
+/* Editorial composition and motion are scoped to the portfolio homepage. */
+.home .site-nav::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: #77c3a3;
+  transform: scaleX(var(--page-progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}
 .home .hero {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
+  min-height: calc(100svh - var(--nav));
+  display: grid;
+  align-items: center;
+  background: #0c1714;
+  color: #e8f0eb;
 }
 .home .hero-inner {
-  order: -1;
-  padding-block: clamp(48px, 9vw, 112px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, .82fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 84px);
+  padding-block: clamp(48px, 8vw, 112px);
 }
-.home #hero-title {
-  scroll-margin-top: 24px;
-}
-.home .hero-stage {
+.home .hero-copy {
   position: relative;
-  height: clamp(240px, 48svh, 520px);
+  z-index: 1;
+}
+.home .hero-role {
+  color: #a6d9c3;
+  letter-spacing: .06em;
+}
+.home .hero h1 {
+  color: #f7faf7;
+  font-size: clamp(3rem, 5.9vw, 6rem);
+  line-height: .98;
+  letter-spacing: -.055em;
+  max-width: 14ch;
+}
+.home .hero-description { color: #d4e3da; }
+.home .hero-job { color: #b9cec2; }
+.home .hero .secondary {
+  border-color: #93aa9e;
+  color: #eff8f3;
+}
+.home .hero .secondary:is(:hover, :focus-visible) { color: #c2f2dc; }
+.home .hero :focus-visible { outline-color: #a7e8ce; }
+.home .hero-visual {
+  position: relative;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   isolation: isolate;
-  background: #060b13;
+  background: #080f15;
 }
-.home .hero-scenes,
-.home .hero-scenes img {
-  position: absolute;
-  inset: 0;
+.home .hero-visual img {
   width: 100%;
   height: 100%;
-}
-.home .hero-scenes img {
   object-fit: cover;
-}
-.home .hero-orbit {
   object-position: 68% center;
 }
-.home .hero-technology,
-.home .hero-skip {
+.home .hero-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgb(183 220 202 / .35);
+  pointer-events: none;
+}
+.home .overview {
+  border-top: 1px solid #d4e1d9;
+}
+.home #work,
+.home #about { background: #fbfcfa; }
+.home #competencies,
+.home #experience { background: #e9f1ec; }
+.home #work .section-head h2,
+.home #explorations .section-head h2,
+.home #competencies .section-head h2,
+.home #experience .wrap > h2 {
+  font-size: clamp(2.6rem, 5.4vw, 5.3rem);
+  letter-spacing: -.048em;
+}
+.home #work .project-index {
+  border-bottom: var(--rule);
+  padding-bottom: 12px;
+}
+.home :is(#work, #explorations) .card {
+  border-radius: 0;
+}
+.home :is(#work, #explorations) .card-image {
+  border-radius: 0;
+}
+.home .project-index a:is(:hover,:focus-visible) { text-decoration: underline; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .allow-motion .home .hero-visual {
+    animation: portfolio-aperture 920ms cubic-bezier(.22,.72,.2,1) both;
+  }
+  .allow-motion .home .hero-visual img {
+    animation: portfolio-settle 1260ms cubic-bezier(.16,.72,.22,1) both;
+  }
+  .allow-motion .home :is(.section-head, #experience > .wrap > h2).reveal-in {
+    animation: portfolio-type-in 680ms cubic-bezier(.2,.72,.24,1) both;
+  }
+  .allow-motion .home .card.reveal-in .card-image {
+    animation: portfolio-aperture 640ms cubic-bezier(.22,.72,.2,1) both;
+    animation-delay: var(--reveal-delay, 0ms);
+  }
+  .allow-motion .home .card:focus-within .card-image { animation: none; }
+}
+@keyframes portfolio-aperture {
+  from { clip-path: polygon(0 76%, 100% 43%, 100% 48%, 0 81%); }
+  to { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+}
+@keyframes portfolio-settle {
+  from { transform: scale(1.13); }
+  to { transform: scale(1); }
+}
+@keyframes portfolio-type-in {
+  from { clip-path: inset(0 0 100% 0); transform: translateY(14px); }
+  to { clip-path: inset(0); transform: translateY(0); }
+}
+@media (max-width: 760px) {
+  .home .hero-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-block: 48px 32px;
+  }
+  .home .hero h1 { font-size: clamp(2.7rem, 10vw, 4.3rem); }
+  .home .hero-visual { aspect-ratio: 16 / 10; }
+}
+
+.home .hero-visual .hero-detail {
   display: none;
+  position: absolute;
+  inset: 0;
+  object-position: center;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .allow-motion .home .hero-inner {
-    order: 0;
-  }
-  .allow-motion .home .is-scroll-driven {
-    --scene-height: calc(100svh - var(--nav));
-    height: calc(var(--scene-height) + clamp(400px, 86svh, 880px));
-  }
-  .allow-motion .home .is-scroll-driven .hero-stage {
-    position: sticky;
-    top: var(--nav);
-    height: var(--scene-height);
-    min-height: 230px;
-  }
-  .allow-motion .home .hero-scenes::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: #060b13;
-    opacity: var(--scene-fade, 0);
-  }
-  .allow-motion .home .hero-orbit {
-    transform: scale(var(--orbit-scale, 1.04));
-  }
-  .allow-motion .home .hero-technology {
+  .allow-motion .home .hero-visual .hero-detail {
     display: block;
-    opacity: var(--technology-opacity, 0);
-    transform: scale(var(--technology-scale, 1.12));
-  }
-  .allow-motion .home .hero-skip {
-    display: inline-flex;
-    position: absolute;
-    bottom: max(24px, env(safe-area-inset-bottom));
-    right: var(--padding);
-    align-items: center;
-    gap: 8px;
-    min-height: 44px;
-    padding-inline: 16px;
-    background: #101721;
-    border: 1px solid #9ba5b1;
-    border-radius: 24px;
-    color: white;
-    font-size: 14px;
-    text-decoration: none;
-  }
-  .allow-motion .home .hero-skip:is(:hover, :focus-visible) {
-    background: #253242;
-    outline-color: #a7cfff;
+    animation: none;
+    clip-path: polygon(0 0, var(--shutter-top, -20%) 0, var(--shutter-bottom, 0%) 100%, 0 100%);
   }
 }
