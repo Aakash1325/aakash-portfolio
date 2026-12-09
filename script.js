@@ -62,31 +62,6 @@
   }
   window.addEventListener('scroll',() => { if (!scheduled) { scheduled=true;requestAnimationFrame(updateScroll); } },{passive:true});
   updateScroll();
-  const video = one('.hero-video');
-  if (video) {
-    const control = one('.video-control');
-    const connection = navigator.connection;
-    let wanted = !reduced.matches && !connection?.saveData;
-    let visible = true;
-    let blocked = false;
-    function syncVideo() {
-      if (!wanted || !visible || document.hidden || blocked) { video.pause(); return; }
-      if (!video.hasAttribute('src')) video.src=video.dataset.src;
-      video.play().catch(error => { if (error.name !== 'AbortError') { blocked=true; control.textContent='Play film'; } });
-    }
-    control.hidden=false;
-    video.muted=true; video.loop=true;
-    video.addEventListener('playing',()=>{video.classList.add('playing');control.textContent='Pause film';});
-    video.addEventListener('pause',()=>{control.textContent='Play film';});
-    video.addEventListener('error',()=>{video.classList.remove('playing');control.hidden=true;});
-    control.addEventListener('click',()=>{wanted=video.paused;blocked=false;syncVideo();});
-    function preferenceChange(){wanted=!reduced.matches && !connection?.saveData;blocked=false;syncVideo();}
-    reduced.addEventListener('change',preferenceChange);
-    connection?.addEventListener('change',preferenceChange);
-    document.addEventListener('visibilitychange',syncVideo);
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncVideo();}).observe(one('.hero'));
-    else syncVideo();
-  }
   const copy = one('[data-copy]');
   if (copy) {
     copy.hidden=false;
@@ -122,7 +97,7 @@
   const finePointer=matchMedia('(hover:hover) and (pointer:fine)');
   let ripple;
   document.addEventListener('pointerdown',event=>{
-    if(!finePointer.matches || reduced.matches || navigator.connection?.saveData || navigator.hardwareConcurrency < 4 || event.pointerType!=='mouse' || !event.target.closest('a,button,summary'))return;
+    if(isHome || !finePointer.matches || reduced.matches || navigator.connection?.saveData || navigator.hardwareConcurrency < 4 || event.pointerType!=='mouse' || !event.target.closest('a,button,summary'))return;
     if(!Element.prototype.animate)return;
     if(!ripple){ripple=document.createElement('span');ripple.className='splash-feedback';ripple.ariaHidden='true';document.body.append(ripple);}
     ripple.style.left=event.clientX-9+'px';ripple.style.top=event.clientY-9+'px';
@@ -154,7 +129,7 @@
       }
     }, {threshold: 0.08});
     const groups = all([
-      '.hero-copy > *', '.overview h2', '.overview .wrap > div',
+      '.hero-copy > *', '.hero-showcase', '.overview h2', '.overview .wrap > div',
       '.section-head', '.card', '.skill-grid article',
       '#approach .split > div', '.steps > li', '.portrait-pair',
       '.about-grid > div + div', '#experience > .wrap > h2',
@@ -174,59 +149,6 @@
       }
     }, {threshold:0.12});
     motionArt.forEach(element => artwork.observe(element));
-  }
-  // Adapted from Animata Shooting Stars by Sudha Shrestha. See assets/portfolio/animata-LICENSE.txt.
-  const starfield = one('[data-starfield]');
-  if (starfield) {
-    const sky = starfield.closest('.shooting-sky');
-    const trails = starfield.querySelector('.star-trails');
-    const starControl = sky.querySelector('.star-control');
-    let visible = !('IntersectionObserver' in window);
-    let paused = false;
-    const rand = (min,max) => min + Math.random() * (max-min);
-    function makeStar(firstRun = false) {
-      const {width,height} = starfield.getBoundingClientRect();
-      const angle = rand(15,31);
-      const radians = angle * Math.PI / 180;
-      const length = rand(60,160);
-      const margin = length + 48;
-      const travel = Math.hypot(width,height) + margin * 2;
-      const fromTop = Math.random() < width / (width+height);
-      const x = fromTop ? rand(-.15*width,.85*width) : -margin;
-      const y = fromTop ? -margin : rand(-.15*height,.6*height);
-      const thickness = rand(1,2);
-      const accent = ['main','main','main','blue','violet'][Math.floor(Math.random()*5)];
-      const group = document.createElementNS('http://www.w3.org/2000/svg','g');
-      group.setAttribute('transform',`translate(${x} ${y})`);
-      group.innerHTML = `<g class="shooting-star" style="--star-dx:${Math.cos(radians)*travel}px;--star-dy:${Math.sin(radians)*travel}px;--star-duration:${rand(2.6,4.2)}s;--star-delay:${rand(0,firstRun?4:2)}s"><g transform="rotate(${angle})"><rect x="${-length}" y="${-thickness/2}" width="${length}" height="${thickness}" rx="1" fill="url(#footer-star-${accent})"/><circle r="6" fill="url(#footer-star-glow)"/><circle r="1.5" fill="white"/></g></g>`;
-      return group;
-    }
-    function syncStars() {
-      const allowed = !reduced.matches && !connection?.saveData;
-      starControl.hidden = !allowed;
-      sky.classList.toggle('stars-running',allowed && visible && !paused && !document.hidden);
-      if (!allowed) trails.replaceChildren();
-      else if (!trails.childElementCount) {
-        const count = Math.min(12,Math.max(6,Math.round(sky.clientWidth/150)));
-        trails.append(...Array.from({length:count},()=>makeStar(true)));
-      }
-    }
-    trails.addEventListener('animationend',event => {
-      if (event.animationName === 'star-shoot') event.target.parentElement.replaceWith(makeStar());
-    });
-    starControl.addEventListener('click',()=>{
-      paused = !paused;
-      starControl.setAttribute('aria-pressed',String(paused));
-      starControl.textContent = paused ? 'Play stars' : 'Pause stars';
-      syncStars();
-    });
-    reduced.addEventListener('change',syncStars);
-    connection?.addEventListener('change',syncStars);
-    document.addEventListener('visibilitychange',syncStars);
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;syncStars();}).observe(sky);
-    }
-    syncStars();
   }
   all('[data-year]').forEach(node=>node.textContent=new Date().getFullYear());
 })();

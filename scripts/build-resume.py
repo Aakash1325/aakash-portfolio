@@ -65,6 +65,7 @@ p('<b>Bachelor of Computer Applications</b> · KG College of Arts and Science, C
 p('<b>UI/UX Design Professional Course</b> · FITA Academy','small',0)
 section('OpenAI Academy credentials')
 p(link('Applied AI Foundations','https://oaiacademy.credential.net/82bcfa50-ee4a-4ed3-89e4-b4092f31ea6e')+' &nbsp; · &nbsp; '+link('Agents and Workflows','https://oaiacademy.credential.net/e6b02872-3d81-4173-9058-8097324086ff'),'small',2)
+p(link('Apply AI at Work Pathway Completion','https://oaiacademy.credential.net/b415a5e0-71a5-4a67-b473-2890ed3c3ca0'),'small',2)
 p('OpenAI Academy · December 2026','small',0)
 assert y>=28, f'Content exceeds bottom margin: {y}'
 c.save()
