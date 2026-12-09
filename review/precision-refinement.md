@@ -32,14 +32,14 @@ Public third credential: https://oaiacademy.credential.net/b415a5e0-71a5-4a67-b4
 - [x] Homepage section reveals 750ms, hero supporting text 550ms, sibling stagger 65ms; reveal once. Content remains visible without JavaScript.
 
 ## Phase 5: verification
-- [x] Successful static build and local link/fragment/source validation (556 references).
+- [x] Successful static build and local link/fragment/source validation (257 nonempty local references).
 - [x] Homepage plus six case studies at 320, 360, 390, 430, 768, 1024, 1280, 1440 and 1920px: 63 layout checks, no horizontal overflow.
 - [x] Automated WCAG A/AA scans at 390 and 1440px: 14 scans, no violations.
 - [x] Desktop and mobile before/after screenshots for all six case studies. Restoring the original heading font reproduces the original page dimensions and all non-image pixels. Image raster areas excluded because of tiny browser decoding/interpolation differences; source images and markup unchanged.
 - [x] Inspect homepage desktop/mobile hero, experience/credentials, contact, and rendered PDF.
 - [x] Test outline delays, hover/focus, copy-to-clipboard, exact résumé download bytes, mobile navigation/Escape, case image dialog/Escape, no-JavaScript rendering and reduced motion.
 - [x] PDF text comparison confirms the third credential is the only text addition; one A4 page and 13 link annotations.
-- [ ] Merge the reviewed revision and verify the GitHub Pages deployment and public files.
+- [x] PR #15 merged; GitHub Pages run 48274853354 succeeded. All 13 public HTML/CSS/JS/PDF files match the tested files byte for byte. Live Chromium checks passed at 390 and 1440px: hero, fonts, three credentials, left-aligned experience, mobile menu and exact résumé downloads.
 
 ## Four-perspective review
 **Principal Product Designer:** Actual product interfaces now establish relevance immediately. Typography, open cards and editorial experience improve hierarchy; the contact section no longer competes with work. Mobile has a deliberate text-first reading order.
