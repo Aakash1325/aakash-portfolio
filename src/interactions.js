@@ -52,25 +52,19 @@
 
   const heroSequence = one('[data-hero-sequence]');
   const heroStage = heroSequence?.querySelector('.hero-stage');
-  const heroPreviews = heroSequence ? [...heroSequence.querySelectorAll('.parallax-preview')] : [];
   heroSequence?.classList.add('is-scroll-driven');
 
   function updateHeroScroll() {
     if (!heroStage || !document.documentElement.classList.contains('allow-motion')) return;
     const bounds = heroSequence.getBoundingClientRect();
     if (bounds.bottom < 0 || bounds.top > innerHeight) return;
-    const stickyTop = header.offsetHeight + 12;
-    const distance = Math.max(1, bounds.height - heroStage.offsetHeight);
-    const progress = Math.max(0, Math.min(1, (stickyTop - bounds.top) / distance));
-    const inset = 1 - Math.min(1, progress / 0.72);
-    heroStage.style.setProperty('--hero-inset-x', (inset * 17) + '%');
-    heroStage.style.setProperty('--hero-inset-y', (inset * 9) + '%');
-    heroStage.style.setProperty('--hero-zoom', 1 + inset * 0.18);
-    heroStage.style.setProperty('--hero-opacity', 1 - Math.max(0, progress - 0.78) * 1.8);
-    heroPreviews.forEach((preview, index) => {
-      const offset = index === 0 ? 30 - progress * 84 : -32 + progress * 66;
-      preview.style.setProperty('--parallax-y', offset + 'px');
-    });
+    const travel = Math.max(1, bounds.height - heroStage.offsetHeight);
+    const progress = Math.max(0, Math.min(1, (header.offsetHeight - bounds.top) / travel));
+    const blend = Math.max(0, Math.min(1, (progress - 0.34) / 0.42));
+    heroStage.style.setProperty('--orbit-scale', 1.04 + progress * 0.18);
+    heroStage.style.setProperty('--technology-opacity', blend);
+    heroStage.style.setProperty('--technology-scale', 1.12 - blend * 0.12);
+    heroStage.style.setProperty('--scene-fade', Math.max(0, (progress - 0.82) / 0.18));
   }
   let scheduled = false;
   function updateScroll() {
