@@ -38,16 +38,13 @@ function shootingSky(){
 
 export function homePage(version){
  const hero=`<section class="hero" aria-labelledby="hero-title">
- <div class="hero-sequence" data-hero-sequence>
-  <div class="hero-stage">
-   <div class="hero-scenes" aria-hidden="true">
-    <img class="hero-orbit" src="assets/portfolio/orbital-research.webp" srcset="assets/portfolio/orbital-research-small.webp 768w, assets/portfolio/orbital-research.webp 1536w" sizes="100vw" width="1536" height="864" fetchpriority="high" alt="">
-    <img class="hero-technology" src="assets/portfolio/silicon-detail.webp" width="1280" height="720" decoding="async" alt="">
-   </div>
-   <a class="hero-skip" href="#hero-title">Skip intro ${icon('down')}</a>
+
+ <div class="hero-inner wrap"><div class="hero-copy"><p class="hero-role">Aakash P · Product Designer / UI/UX</p><h1 id="hero-title" tabindex="-1">Designing clarity into complex digital products.</h1><p class="hero-description">I design B2B software, marketplaces and responsive interfaces—from product decisions and Figma prototypes to implementation.</p><div class="actions">${button('#work','View selected work','primary')}${button(resume,'Download résumé '+icon('download'),'secondary','download')}</div><p class="hero-job">Junior Designer at Jeevan Infotech<br>Coimbatore, India</p></div>
+  <div class="hero-visual" aria-hidden="true">
+   <img class="hero-orbit" src="assets/portfolio/orbital-research.webp" srcset="assets/portfolio/orbital-research-small.webp 768w, assets/portfolio/orbital-research.webp 1536w" sizes="100vw" width="1536" height="864" fetchpriority="high" alt="">
+   <img class="hero-detail" src="assets/portfolio/silicon-detail.webp" width="1280" height="720" loading="lazy" decoding="async" alt="">
   </div>
  </div>
- <div class="hero-inner wrap"><div class="hero-copy"><p class="hero-role">Aakash P · Product Designer / UI/UX</p><h1 id="hero-title" tabindex="-1">Designing clarity into complex digital products.</h1><p class="hero-description">I design B2B software, marketplaces and responsive interfaces—from product decisions and Figma prototypes to implementation.</p><div class="actions">${button('#work','View selected work','primary')}${button(resume,'Download résumé '+icon('download'),'secondary','download')}</div><p class="hero-job">Junior Designer at Jeevan Infotech<br>Coimbatore, India</p></div></div>
  </section>`;
  const intro=`<section id="overview" class="overview"><div class="wrap"><h2>Product experience</h2><div>${projects.slice(0,4).map(p=>`<a href="projects/${p.slug}.html"><strong>${p.name}</strong><span>${p.category}</span></a>`).join('')}</div></div></section>`;
  const work=`<section id="work" class="band"><div class="wrap"><div class="section-head"><h2>Selected work</h2><p>Four company products, from an established apparel ERP to a new agricultural network.</p></div><nav class="project-index" aria-label="All six case studies">${projects.map(p=>`<a href="projects/${p.slug}.html">${p.name}</a>`).join('')}</nav><div class="cards">${projects.slice(0,4).map((p,i)=>card(p,i===0)).join('')}</div></div></section>`;

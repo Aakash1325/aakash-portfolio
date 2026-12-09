@@ -50,27 +50,25 @@
   const anchors = isHome ? all('#main-nav [data-section]') : all('.contents a');
   const sections = [...new Set(anchors.map(a=>document.getElementById(a.hash.slice(1))))].filter(Boolean);
 
-  const heroSequence = one('[data-hero-sequence]');
-  const heroStage = heroSequence?.querySelector('.hero-stage');
-  heroSequence?.classList.add('is-scroll-driven');
+  const heroVisual = isHome ? one('.hero-visual') : null;
+  const heroBand = heroVisual?.closest('.hero');
 
-  function updateHeroScroll() {
-    if (!heroStage || !document.documentElement.classList.contains('allow-motion')) return;
-    const bounds = heroSequence.getBoundingClientRect();
-    if (bounds.bottom < 0 || bounds.top > innerHeight) return;
-    const travel = Math.max(1, bounds.height - heroStage.offsetHeight);
-    const progress = Math.max(0, Math.min(1, (header.offsetHeight - bounds.top) / travel));
-    const blend = Math.max(0, Math.min(1, (progress - 0.34) / 0.42));
-    heroStage.style.setProperty('--orbit-scale', 1.04 + progress * 0.18);
-    heroStage.style.setProperty('--technology-opacity', blend);
-    heroStage.style.setProperty('--technology-scale', 1.12 - blend * 0.12);
-    heroStage.style.setProperty('--scene-fade', Math.max(0, (progress - 0.82) / 0.18));
-  }
   let scheduled = false;
   function updateScroll() {
     scheduled = false;
-    updateHeroScroll();
-    if (isHome) header.classList.toggle('scrolled',window.scrollY > 48);
+    if (isHome) {
+      header.classList.toggle('scrolled', window.scrollY > 48);
+      const extent = document.documentElement.scrollHeight - innerHeight;
+      header.style.setProperty('--page-progress', extent > 0 ? Math.min(1, scrollY / extent) : 0);
+      if (heroBand && document.documentElement.classList.contains('allow-motion')) {
+        const heroBounds = heroBand.getBoundingClientRect();
+        const travel = Math.max(1, Math.min(innerHeight, heroBounds.height) * .62);
+        const progress = Math.max(0, Math.min(1, (header.offsetHeight - heroBounds.top) / travel));
+        const edge = 120 * progress - 20;
+        heroVisual.style.setProperty('--shutter-top', edge + '%');
+        heroVisual.style.setProperty('--shutter-bottom', (edge + 20) + '%');
+      }
+    }
     const line = header.getBoundingClientRect().height + 56;
     const active = sections.filter(s=>s.getBoundingClientRect().top <= line).at(-1);
     for (const a of anchors) {
@@ -132,7 +130,6 @@
       all('.reveal-in').forEach(element => element.classList.remove('reveal-in'));
       motionArt.forEach(element => element.classList.remove('art-enter'));
     }
-    updateHeroScroll();
   }
   updateMotionPreference();
   reduced.addEventListener('change', updateMotionPreference);
@@ -149,7 +146,7 @@
       }
     }, {threshold: 0.08});
     const groups = all([
-      '.hero-copy > *', '.overview h2', '.overview .wrap > div',
+       '.overview h2', '.overview .wrap > div',
       '.section-head', '.card', '.skill-grid article',
       '#approach .split > div', '.steps > li', '.portrait-pair',
       '.about-grid > div + div', '#experience > .wrap > h2',
