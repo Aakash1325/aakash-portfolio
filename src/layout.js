@@ -22,20 +22,14 @@ export const button = (href,label,style='secondary',extras='') => `<a class="but
 export function header(prefix, home) {
   const root=home?'':prefix+'index.html';
   const links=['Work','About','Experience'].map(s=>`<a data-section="${s.toLowerCase()}" href="${root}#${s.toLowerCase()}" ${!home&&s==='Work'?'aria-current="location"':''}>${s}</a>`).join('');
-  return `<a class="skip" href="#main">Skip to content</a><header class="site-nav"><div class="nav-inner wrap"><a class="wordmark" href="${root}#top"><span class="wordmark-signal" aria-hidden="true"></span>Aakash P</a><nav id="main-nav" aria-label="Main navigation">${links}<a class="menu-resume" href="${prefix+resume}" download>Download résumé</a></nav><div class="nav-actions"><a class="nav-resume" href="${prefix+resume}" download>Résumé ${icon('download')}</a>${button(root+'#contact','Let’s talk','nav-cta')}<button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" hidden>${icon('menu')}</button></div></div></header>`;
+  return `<a class="skip" href="#main">Skip to content</a><header class="site-nav${home?' on-film':''}"><div class="nav-inner wrap"><a class="wordmark" href="${root}#top"><img class="brand-mark" src="${prefix}assets/portfolio/aakash-mark.png" width="30" height="30" alt="">Aakash P</a><nav id="main-nav" aria-label="Main navigation">${links}<a class="menu-resume" href="${prefix+resume}" download>Download résumé</a></nav><div class="nav-actions"><a class="nav-resume" href="${prefix+resume}" download>Résumé ${icon('download')}</a>${button(root+'#contact','Let’s talk','nav-cta')}<button class="menu-toggle" type="button" aria-controls="main-nav" aria-expanded="false" aria-label="Open menu" hidden>${icon('menu')}</button></div></div></header>`;
 }
 export function footer(prefix,home){
   return `<footer class="footer"><div class="wrap"><div><strong>Aakash P</strong><span>Product Designer · © <span data-year>2026</span></span></div><nav aria-label="Footer"><a href="mailto:${email}">Email</a><a href="${linkedIn}">LinkedIn</a><a href="${github}">GitHub</a><a href="${prefix+resume}" download>Résumé</a><a href="#top">Back to top ↑</a>${home?'':'<a href="../index.html#work">All work</a>'}</nav></div></footer>`;
 }
-export function signal(variant = 'orbit') {
-  const tiles = Array.from({length: 24}, (_, i) => {
-    const delay = (i * 7 + Math.floor(i / 6) * 3) % 19;
-    return `<span style="--tile:${delay};--tone:${i % 4}"></span>`;
-  }).join('');
-  return `<div class="signal signal--${esc(variant)}" aria-hidden="true">
-    <div class="signal-grid">${tiles}</div>
-    <div class="signal-ring"></div><div class="signal-core"></div>
-  </div>`;
+export function picture(p,prefix='',size='(min-width: 900px) 570px, 92vw',early=false){
+  const file=prefix+'assets/portfolio/'+p.slug;
+  return `<img src="${file}-640.webp" srcset="${file}-640.webp 640w, ${file}-1280.webp 1280w" sizes="${size}" width="${p.ratio[0]}" height="${p.ratio[1]}" loading="${early?'eager':'lazy'}" ${early?'fetchpriority="high"':''} decoding="async" alt="${esc(p.alt)}">`;
 }
 export function documentPage({title,description,path='',image='og.png',schema,content,version,home=false}){
   const prefix=home?'./':'../', url=base+path;
@@ -44,7 +38,7 @@ export function documentPage({title,description,path='',image='og.png',schema,co
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FAFAF9">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}"><link rel="canonical" href="${url}">
 <meta property="og:type" content="${home?'profile':'article'}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${base+image}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" type="image/png" href="${prefix}assets/portfolio/aakash-mark.png"><link rel="preload" as="font" href="${prefix}assets/portfolio/instrument.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${prefix}styles.css?v=${version}">${home?`<link rel="stylesheet" href="${prefix}home.css?v=${version}">`:""}<script defer src="${prefix}script.js?v=${version}"></script>
+<link rel="icon" type="image/png" href="${prefix}assets/portfolio/aakash-mark.png"><link rel="preload" as="font" href="${prefix}assets/portfolio/spectral-medium.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="${prefix}styles.css?v=${version}"><script defer src="${prefix}script.js?v=${version}"></script>
 <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script></head><body class="${home?'home':'case'}">${header(prefix,home)}${content}${footer(prefix,home)}</body></html>\n`;
 }
