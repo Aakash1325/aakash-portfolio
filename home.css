@@ -11,7 +11,7 @@
 .home strong{font-weight:500}
 .home .site-nav{background:var(--canvas);border-bottom-color:transparent}
 .home .site-nav.scrolled{background:rgb(250 250 249 / .97);border-bottom-color:var(--line)}
-.home .wordmark{font-weight:550}.home .monogram{font-weight:550}
+.home .wordmark{font-weight:550}
 .home :is(.button,.inline,.case-link,.project-index a,.social a,.site-nav nav a,.nav-resume,.footer nav a){font-weight:500;font-size:14px}
 .home :is(.meta,.date,.card-role dt,.overview span){font-weight:400;font-size:13px}
 .home .button{min-height:48px;padding:12px 20px;gap:8px}
@@ -130,94 +130,91 @@
  .allow-motion .stars-running :is(.star-dot,.shooting-star){animation-play-state:running}
 }
 
-/* The opening image expands as the surrounding previews drift past it. */
-.home .hero-sequence {
-  width: min(calc(100% - 2 * var(--padding)), var(--width));
-  margin: 0 auto 48px;
+
+/* The sticky sequence hands off to the introduction in normal document flow. */
+.home .hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+.home .hero-inner {
+  order: -1;
+  padding-block: clamp(48px, 9vw, 112px);
+}
+.home #hero-title {
+  scroll-margin-top: 24px;
 }
 .home .hero-stage {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.home .hero-screen {
-  display: block;
+  height: clamp(240px, 48svh, 520px);
   overflow: hidden;
-  border: var(--rule);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
+  isolation: isolate;
+  background: #060b13;
 }
-.home .hero-screen-main { grid-column: 1 / -1; }
-.home .screen-label {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  min-height: 42px;
-  padding: 8px 14px;
-  font-size: 13px;
+.home .hero-scenes,
+.home .hero-scenes img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.home .screen-label span { margin-left: auto; color: var(--muted); }
-.home .screen-label svg { width: 16px; height: 16px; }
-.home .hero-screen img { width: 100%; height: auto; }
-.home .contact .primary { background: var(--mint); color: var(--forest); }
-.home .contact .primary:hover { background: white; }
-.home .contact .secondary { color: white; border-color: var(--light-text); }
-.home .contact :focus-visible { outline-color: #a7cfff; }
-
+.home .hero-scenes img {
+  object-fit: cover;
+}
+.home .hero-orbit {
+  object-position: 68% center;
+}
+.home .hero-technology,
+.home .hero-skip {
+  display: none;
+}
 @media (prefers-reduced-motion: no-preference) {
+  .allow-motion .home .hero-inner {
+    order: 0;
+  }
   .allow-motion .home .is-scroll-driven {
-    --stage-height: clamp(300px, 65svh, 740px);
-    height: calc(var(--stage-height) + clamp(400px, 78svh, 860px));
+    --scene-height: calc(100svh - var(--nav));
+    height: calc(var(--scene-height) + clamp(400px, 86svh, 880px));
   }
   .allow-motion .home .is-scroll-driven .hero-stage {
     position: sticky;
-    top: calc(var(--nav) + 12px);
-    display: block;
-    height: var(--stage-height);
-    isolation: isolate;
+    top: var(--nav);
+    height: var(--scene-height);
+    min-height: 230px;
   }
-  .allow-motion .home .is-scroll-driven .hero-screen-main {
+  .allow-motion .home .hero-scenes::after {
+    content: "";
     position: absolute;
     inset: 0;
+    background: #060b13;
+    opacity: var(--scene-fade, 0);
   }
-  .allow-motion .home .is-scroll-driven .hero-screen-main img {
-    height: calc(100% - 42px);
-    object-fit: cover;
-    object-position: center top;
-    transform: scale(var(--hero-zoom, 1));
-    transform-origin: center top;
+  .allow-motion .home .hero-orbit {
+    transform: scale(var(--orbit-scale, 1.04));
   }
-  .allow-motion .home .is-scroll-driven .hero-stage:not(:focus-within) .hero-screen-main {
-    clip-path: inset(var(--hero-inset-y, 0%) var(--hero-inset-x, 0%) round 8px);
-    opacity: var(--hero-opacity, 1);
+  .allow-motion .home .hero-technology {
+    display: block;
+    opacity: var(--technology-opacity, 0);
+    transform: scale(var(--technology-scale, 1.12));
   }
-  .allow-motion .home .is-scroll-driven .parallax-preview {
+  .allow-motion .home .hero-skip {
+    display: inline-flex;
     position: absolute;
-    z-index: 2;
-    left: 2%;
-    bottom: 6%;
-    width: 31%;
-    transform: translateY(var(--parallax-y, 0px));
-    box-shadow: 0 12px 40px rgb(0 0 0 / .16);
+    bottom: max(24px, env(safe-area-inset-bottom));
+    right: var(--padding);
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding-inline: 16px;
+    background: #101721;
+    border: 1px solid #9ba5b1;
+    border-radius: 24px;
+    color: white;
+    font-size: 14px;
+    text-decoration: none;
   }
-  .allow-motion .home .is-scroll-driven .hero-screen-third { left: auto; right: 2%; bottom: 14%; }
-  .allow-motion .home .is-scroll-driven .hero-screen:focus { z-index: 4; }
-}
-@media (max-width: 760px) {
-  .home .screen-label span { display: none; }
-  .allow-motion .home .is-scroll-driven {
-    --stage-height: clamp(290px, 44svh, 400px);
+  .allow-motion .home .hero-skip:is(:hover, :focus-visible) {
+    background: #253242;
+    outline-color: #a7cfff;
   }
-  .allow-motion .home .is-scroll-driven .hero-screen-main img {
-    height: auto;
-    object-fit: contain;
-  }
-  .allow-motion .home .is-scroll-driven .parallax-preview { width: 43%; }
-}
-@media print {
-  .home .starfield, .home .star-control { display: none !important; }
 }
