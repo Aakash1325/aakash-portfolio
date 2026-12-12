@@ -413,3 +413,28 @@ h2{letter-spacing:-.02em}h3{letter-spacing:-.01em}
   .section-head { margin-bottom: var(--s6); }
   .case-head { padding-block: var(--s8) var(--s6); }
 }
+
+/* JAGRO's public narrative uses a schematic instead of restricted product screenshots. */
+.card-image.jagro,.screen-mat.jagro { background: #f3e8d5; }
+.jagro-diagram { width: min(100%,680px); padding: clamp(16px,3vw,32px); background: #fffaf0; color: #283d31; border: 1px solid #d7cdb8; border-radius: 8px; }
+.jagro-diagram-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:20px; }
+.jagro-diagram-head strong { font-family:Instrument,Arial,sans-serif; font-size:1.35rem; letter-spacing:.08em; }
+.jagro-diagram-head span { color:#61584a; font-size:.75rem; }
+.jagro-diagram .jagro-diagram-title { color:#283d31; font-size:clamp(1.6rem,3vw,2.7rem); line-height:1.1; }
+.jagro-diagram-metrics { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:24px 0; }
+.jagro-diagram-metrics div { display:flex; flex-direction:column; gap:4px; padding-top:10px; border-top:1px solid #c5b9a1; }
+.jagro-diagram-metrics strong { font-family:Instrument,Arial,sans-serif; font-size:2rem; line-height:1; }
+.jagro-diagram-metrics span,.jagro-diagram p { font-size:.8125rem; color:#61584a; }
+.jagro-diagram-flow { list-style:none; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; padding:0; margin:0 0 16px; }
+.jagro-diagram-flow li { font-size:.75rem; background:#e6ebdb; padding:8px; border-top:2px solid #526a4d; }
+.jagro-mini { flex:none; display:grid; place-items:center; width:clamp(90px,15vw,160px); aspect-ratio:16/10; background:#f3e8d5; color:#283d31; font-weight:600; letter-spacing:.05em; }
+.card.featured[data-project="jagro"] .card-image { min-height:0; }
+.cards:has(.featured) .card:last-child:nth-child(odd) { grid-column:auto; }
+.cards:has(.featured) .card:last-child:nth-child(odd) a { display:flex; }
+.cards:has(.featured) .card:last-child:nth-child(odd) .card-image { aspect-ratio:16/10; height:auto; }
+@media(max-width:760px) {
+ .card.featured[data-project="jagro"] .card-image { aspect-ratio:auto; padding:16px; }
+ .jagro-diagram-flow { grid-template-columns:1fr 1fr; }
+ .jagro-diagram-head { margin-bottom:12px; }
+ .jagro-diagram-metrics { margin:16px 0; }
+}
