@@ -27,7 +27,19 @@ export function header(prefix, home) {
 export function footer(prefix,home){
   return `<footer class="footer"><div class="wrap"><div><strong>Aakash P</strong><span>Product Designer · © <span data-year>2026</span></span></div><nav aria-label="Footer"><a href="mailto:${email}">Email</a><a href="${linkedIn}">LinkedIn</a><a href="${github}">GitHub</a><a href="${prefix+resume}" download>Résumé</a><a href="#top">Back to top ↑</a>${home?'':'<a href="../index.html#work">All work</a>'}</nav></div></footer>`;
 }
+// This is an editorial workflow diagram, not a screenshot of the restricted site.
+export function jagroDiagram(compact=false) {
+  if (compact) return '<span class="jagro-mini" aria-hidden="true">JAGRO</span>';
+  return `<div class="jagro-diagram" aria-label="Illustrative JAGRO sourcing journey">
+    <div class="jagro-diagram-head"><strong>JAGRO</strong><span>Workflow illustration</span></div>
+    <p class="jagro-diagram-title">From ingredients<br>to sourcing intent.</p>
+    <div class="jagro-diagram-metrics"><div><strong>10</strong><span>Ingredients documented</span></div><div><strong>4</strong><span>Trade request types</span></div></div>
+    <ol class="jagro-diagram-flow"><li>Discover</li><li>Specify volume</li><li>Send enquiry</li><li>Keep reference</li></ol>
+    <p>Enquiry → commercial review</p>
+  </div>`;
+}
 export function picture(p,prefix='',size='(min-width: 900px) 570px, 92vw',early=false){
+  if (p.slug==='jagro') return jagroDiagram(size==='160px');
   const file=prefix+'assets/portfolio/'+p.slug;
   return `<img src="${file}-640.webp" srcset="${file}-640.webp 640w, ${file}-1280.webp 1280w" sizes="${size}" width="${p.ratio[0]}" height="${p.ratio[1]}" loading="${early?'eager':'lazy'}" ${early?'fetchpriority="high"':''} decoding="async" alt="${esc(p.alt)}">`;
 }

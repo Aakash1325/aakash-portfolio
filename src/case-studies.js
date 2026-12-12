@@ -1,6 +1,40 @@
 // The order is also the reading order in the project index and next-project links.
 export const caseStudies = [
   {
+    slug: 'jagro', name: 'JAGRO', category: 'B2B ingredient sourcing', kind: 'AI-assisted product design', status: 'Hosted release · restricted access',
+    role: 'Product direction, trade UX and AI-assisted implementation',
+    title: 'From a retail-style storefront to a trade sourcing experience.',
+    desc: 'I used ChatGPT to turn a consumer-style ingredient website into a B2B sourcing journey. Trade buyers can specify ingredients, volumes and business requirements before a commercial conversation begins.',
+    tags: ['AI-assisted design', 'B2B workflows', 'Enquiry architecture'],
+    alt: 'Illustrative JAGRO sourcing journey: discover ingredients, specify trade volumes, submit a quotation request and retain the reference.',
+    context: 'JAGRO serves distributors, wholesalers and exporters who need to evaluate dehydrated ingredients before discussing commercial terms. The earlier interface used shopping-bag language and small pack choices. I directed a revision around the information needed for trade buying, retained the established brand language and used ChatGPT to build the buyer-facing experience.',
+    challenge: 'How can a buyer express a potentially recurring supply requirement without treating a requested quantity, indicative preference or enquiry as an agreed order?',
+    flow: ['Discover ingredients', 'Specify kilograms', 'Review enquiry list', 'Provide business requirements', 'Receive request reference'],
+    flowLabel: 'Buyer journey reconstructed from the documented release',
+    callouts: [
+      ['Catalogue discovery','Ten ingredients across flakes, granules, powders and leaves, with search and category filters.'],
+      ['Multi-product enquiry','Requested whole-kilogram volumes and an editable list support a single sourcing request covering several ingredients.'],
+      ['Purpose-specific requests','Quotation, open trade, sample and documentation requests capture information suited to each intent.'],
+      ['Acknowledgement','The documented release records submitted requests and returns a reference with a downloadable summary and same-browser history.']
+    ],
+    decisions: [
+      ['Translate purchase intent into sourcing intent','Replacing bag and buy-now language with an enquiry list and quotation request makes the next action match a trade negotiation. A requested quantity should never imply available stock, a confirmed MOQ or an agreed price.'],
+      ['Separate requests by purpose','Buyers preparing to purchase need different information from buyers evaluating samples or technical documents. Dedicated forms reduce irrelevant questions while preserving the company, destination and buyer context needed for review.'],
+      ['Make the commercial boundary explicit','The buyer-facing flow ends with a reference and acknowledgement. Pricing, packaging, product specifications, availability and supply terms still require business confirmation.'],
+      ['Use motion to communicate the ingredient story','The visual language follows the ingredient from fresh to dehydrated to refined, with a pause control. The sourcing journey uses stable labels and forms so buyers can act without depending on the animation.']
+    ],
+    aiWorkflow: [
+      ['Define the brief','I specified a single-brand, enquiry-led B2B platform for distributors, wholesalers and exporters, rather than a retail checkout.'],
+      ['Generate and iterate','ChatGPT helped translate the requirements into page structures, responsive UI, form states and implementation. Generated ingredient visuals supported the brand story.'],
+      ['Refine against requirements','I requested a complete buyer journey, consistent branding and fixes when secondary pages failed to open. The documented release includes separate request types, validation and acknowledgement states.'],
+      ['Separate delivery from evidence','The project report documents React/TypeScript, continuous visual interactions, a hosted server runtime, database-backed capture and validation. I distinguish those described capabilities from independently verified behavior and production outcomes.']
+    ],
+    delivery: 'The project report describes a hosted buyer-facing release with ten ingredient pages, structured enquiries and reference acknowledgements. The hosted experience requires authorized access. This portfolio presents the documented workflow and design decisions, and I can discuss the implementation during a walkthrough. Source-level verification and production buyer testing remain open.',
+    edge: 'I would test invalid quantities, an empty enquiry list, a buyer switching between requests, and receipt recovery after browser data is cleared. Staff routing, automatic quotes, payments and shipment tracking are outside the documented release.',
+    reflect: 'AI accelerated the translation of requirements into a working experience. The product design contribution is defining the correct commercial journey, judging the generated result and setting the boundaries of what the interface can promise.',
+    test: 'Give a distributor and an exporter realistic sourcing tasks. Measure unassisted completion, required-field errors and whether each understands what the acknowledgement confirms. No buyer research or measured conversion results are claimed.'
+  },
+  {
     slug: 'fittex', name: 'FITTEX', category: 'Apparel ERP', kind: 'Professional work', status: 'Website live', role: 'Website designer and ERP interface contributor',
     title: 'Two kinds of clarity for one apparel ERP.',
     desc: 'I designed the public website for an established apparel ERP and contributed selected new and redesigned software screens. The website helps people evaluate the product. The ERP helps them get work done.',
