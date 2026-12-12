@@ -1,7 +1,7 @@
 // The order is also the reading order in the project index and next-project links.
 export const caseStudies = [
   {
-    slug: 'jagro', name: 'JAGRO', category: 'B2B ingredient sourcing', kind: 'AI-assisted product design', status: 'Hosted release · restricted access',
+    slug: 'jagro', name: 'JAGRO', category: 'B2B ingredient sourcing', kind: 'AI-assisted product design', status: 'Website live',
     role: 'Product direction, trade UX and AI-assisted implementation',
     title: 'From a retail-style storefront to a trade sourcing experience.',
     desc: 'I used ChatGPT to turn a consumer-style ingredient website into a B2B sourcing journey. Trade buyers can specify ingredients, volumes and business requirements before a commercial conversation begins.',
@@ -31,7 +31,7 @@ export const caseStudies = [
       ['Refine against requirements','I requested a complete buyer journey, consistent branding and fixes when secondary pages failed to open. The documented release includes separate request types, validation and acknowledgement states.'],
       ['Separate delivery from evidence','The project report documents React/TypeScript, continuous visual interactions, a hosted server runtime, database-backed capture and validation. I distinguish those described capabilities from independently verified behavior and production outcomes.']
     ],
-    delivery: 'The project report describes a hosted buyer-facing release with ten ingredient pages, structured enquiries and reference acknowledgements. The hosted experience requires authorized access. This portfolio presents the documented workflow and design decisions, and I can discuss the implementation during a walkthrough. Source-level verification and production buyer testing remain open.',
+    delivery: 'The project report describes a hosted buyer-facing release with ten ingredient pages, structured enquiries and reference acknowledgements. The hosted experience is publicly available to explore. This portfolio presents the documented workflow and design decisions, and I can discuss the implementation during a walkthrough. Source-level verification and production buyer testing remain open.',
     edge: 'I would test invalid quantities, an empty enquiry list, a buyer switching between requests, and receipt recovery after browser data is cleared. Staff routing, automatic quotes, payments and shipment tracking are outside the documented release.',
     reflect: 'AI accelerated the translation of requirements into a working experience. The product design contribution is defining the correct commercial journey, judging the generated result and setting the boundaries of what the interface can promise.',
     test: 'Give a distributor and an exporter realistic sourcing tasks. Measure unassisted completion, required-field errors and whether each understands what the acknowledgement confirms. No buyer research or measured conversion results are claimed.'
