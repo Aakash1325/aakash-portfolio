@@ -6,6 +6,7 @@ export const caseStudies = [
     title: 'From a retail-style storefront to a trade sourcing experience.',
     desc: 'I used ChatGPT to turn a consumer-style ingredient website into a B2B sourcing journey. Trade buyers can specify ingredients, volumes and business requirements before a commercial conversation begins.',
     tags: ['AI-assisted design', 'B2B workflows', 'Enquiry architecture'],
+    url: 'https://jagro-carefully-preserved.aakash-designer.chatgpt.site/', action: 'View JAGRO website',
     ratio: [1900,895],
     alt: 'Actual JAGRO desktop homepage hero with dehydrated tomatoes, Nature, Carefully Preserved headline, and catalogue and trade actions.',
     context: 'JAGRO serves distributors, wholesalers and exporters who need to evaluate dehydrated ingredients before discussing commercial terms. The earlier interface used shopping-bag language and small pack choices. I directed a revision around the information needed for trade buying, retained the established brand language and used ChatGPT to build the buyer-facing experience.',
