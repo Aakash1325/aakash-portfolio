@@ -414,7 +414,7 @@ h2{letter-spacing:-.02em}h3{letter-spacing:-.01em}
   .case-head { padding-block: var(--s8) var(--s6); }
 }
 
-/* JAGRO's public narrative uses a schematic instead of restricted product screenshots. */
+/* JAGRO sourcing diagram supplements the hosted homepage capture. */
 .card-image.jagro,.screen-mat.jagro { background: #f3e8d5; }
 .jagro-diagram { width: min(100%,680px); padding: clamp(16px,3vw,32px); background: #fffaf0; color: #283d31; border: 1px solid #d7cdb8; border-radius: 8px; }
 .jagro-diagram-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; margin-bottom:20px; }
