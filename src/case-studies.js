@@ -6,7 +6,8 @@ export const caseStudies = [
     title: 'From a retail-style storefront to a trade sourcing experience.',
     desc: 'I used ChatGPT to turn a consumer-style ingredient website into a B2B sourcing journey. Trade buyers can specify ingredients, volumes and business requirements before a commercial conversation begins.',
     tags: ['AI-assisted design', 'B2B workflows', 'Enquiry architecture'],
-    alt: 'Illustrative JAGRO sourcing journey: discover ingredients, specify trade volumes, submit a quotation request and retain the reference.',
+    ratio: [1900,895],
+    alt: 'Actual JAGRO desktop homepage hero with dehydrated tomatoes, Nature, Carefully Preserved headline, and catalogue and trade actions.',
     context: 'JAGRO serves distributors, wholesalers and exporters who need to evaluate dehydrated ingredients before discussing commercial terms. The earlier interface used shopping-bag language and small pack choices. I directed a revision around the information needed for trade buying, retained the established brand language and used ChatGPT to build the buyer-facing experience.',
     challenge: 'How can a buyer express a potentially recurring supply requirement without treating a requested quantity, indicative preference or enquiry as an agreed order?',
     flow: ['Discover ingredients', 'Specify kilograms', 'Review enquiry list', 'Provide business requirements', 'Receive request reference'],
@@ -140,24 +141,31 @@ export const caseStudies = [
     test:'Ask a buyer to find an ingredient in a specified format, then prepare and correct an enquiry. Record search success, form recovery and whether the buyer understands the preview state.'
   },
   {
-    slug:'parking-spot',name:'Parking Spot',category:'Mobility concept',kind:'Independent concept',status:'Website designed · app proposed',role:'Concept and website designer',
-    title:'What would help a driver trust a parking option?',
-    desc:'I designed a storytelling website for a proposed parking discovery service. The work explores what drivers would need to compare before arrival and which assumptions deserve testing before building a booking app.',
-    tags:['Problem framing','Journey design'],ratio:[1920,991],
-    alt:'Parking Spot website concept showing a car arriving in the city beneath the headline Arrive Differently.',
-    context:'Parking Spot began with a question about the final part of a trip. What if a driver could understand the parking options near a destination before setting out? I designed the responsive website to explain the service idea and the kinds of spaces it could include. The public, operated and homeowner categories are proposed ways to organize supply. The website is the design artifact. Availability, reservations and the app experience remain proposals that need validation with drivers and space providers.',
-    challenge:'Price and distance may be easy to compare, but a convenient space is of little use if a driver cannot tell whether it will still be available on arrival.',
-    flow:['Choose a destination','Compare proposed spaces','Check access and availability','Decide whether to continue'],
-    flowLabel:'Proposed application journey',
-    callouts:[['Arrival moment','The street scene grounds the idea in the final part of the trip.'],['Service introduction','The opening copy introduces the proposed experience.'],['Scroll cue','The website leads into the explanation of the service before any booking decision.']],
-    decisions:[
-      ['Start the story before arrival','The website frames the product around planning a trip. A map-first introduction might look immediately actionable, but would imply access to an inventory the concept does not have.'],
-      ['Make space types explicit','Public, operated and homeowner spaces raise different questions about access and trust. Categories provide a concrete hypothesis for research instead of assuming all spaces can be compared on distance alone.'],
-      ['Keep the website and proposed app distinct','The delivered website explains the idea. The proposed app journey can be discussed without presenting a reservation or payment as a working feature.']
+    slug:'parking-spot',name:'Parking Spot',category:'Mobile mobility product',kind:'Independent concept',status:'32-screen Figma prototype',role:'Product concept and mobile UX design',
+    title:'Designing a parking journey that extends beyond the reservation.',
+    desc:'I designed a mobile parking experience that helps drivers compare spaces, understand the cost, book before arrival, navigate to the bay and manage their parking session. The Figma concept includes 32 application screens and a reusable component system.',
+    tags:['Mobile product design','Interaction design','Design system'],ratio:[1280,800],
+    url:'https://www.figma.com/design/JMFbmQAukEJ20Zr3UEmFmL/Park-spot?node-id=0-1&t=dtfTXXtIq5TYcpFh-1',action:'Explore the Figma design',
+    alt:'Three actual Parking Spot Figma frames: discovery home, City Square Parking details and confirmed booking pass.',
+    context:'Parking Spot explores how a driver can plan the last part of a journey with confidence. I translated the concept from a storytelling website into an end-to-end mobile product design. The Figma file organizes 32 application screens, reusable components and project notes. The guided journey starts with onboarding and vehicle details, then proceeds through discovery, reservation, arrival, session management, checkout and feedback. It is a linked prototype using demonstration data; no parking spaces or payments are operational.',
+    challenge:'How can a driver know that a space is suitable before committing, then arrive and manage the session without having to reconstruct what they booked?',
+    flow:['Create account and add vehicle','Search and compare spaces','Review duration and price','Confirm booking and navigate','Manage session and checkout','Review receipt and give feedback'],
+    flowLabel:'Journey represented in the Figma application screens',
+    callouts:[
+      ['Discovery and comparison','The home screen offers destination search, map price markers and parking-type filters. The detail screen adds walking distance, availability, price and amenities before reservation.'],
+      ['A booking pass with arrival context','The confirmation screen retains the booked time, code, vehicle and bay, plus entrance instructions and a directions action.'],
+      ['Payment recovery','An unsuccessful payment has its own state. It distinguishes an unconfirmed booking from a potential bank debit, and offers status checking, support and retry.'],
+      ['Session and receipt','The active session screen prioritizes time remaining, reservation location and the actions to extend or end parking. The receipt separates parking and booking fees.']
     ],
-    delivery:'I designed the responsive concept website. The supplied page capture documents that work. The app and booking service remain proposed.',
-    edge:'A proposed design must account for a space becoming unavailable, changed access instructions and uncertainty about the last availability update.',
-    reflect:'The hardest product question comes before the booking screen. A person has to believe the information is current enough to plan around it.',
-    test:'Show drivers two options for the same destination and ask which one they would trust. Listen for how they weigh availability, cost, walking distance and entry instructions before prioritizing the app flow.'
+    decisions:[
+      ['Help the driver compare the right attributes','Price and walking distance are useful, but the detail screen also shows covered parking, CCTV and on-site staff. These attributes support a more informed decision before a driver commits.'],
+      ['Protect the handoff from booking to arrival','The pass keeps the booking reference, vehicle and bay together. Directions and entrance instructions help translate the reservation into a physical arrival, where confusion can be costly.'],
+      ['Design beyond the happy path','The file includes payment retry, no-spaces-available, password reset, parking help, and an extension route. Separate failure and success states make clear what has happened and what the driver can do next.'],
+      ['Build reusable interaction states','The component section groups default, pressed and disabled buttons, input fields, a consistent outline icon family and color tokens. Navy and pale blue distinguish task surfaces, with confirmation and error colors used for feedback. The file documents motion timing for handoff.']
+    ],
+    delivery:'The Figma deliverable includes 32 app screens, a reusable component set and a linked prototype. Form entries, maps, availability, UPI payment, booking references and receipts use demonstration data. The earlier storytelling website is part of the concept exploration, while this case focuses on the mobile product. No operational booking service is claimed.',
+    edge:'I would validate duplicate payment prevention, loss of availability before payment, changed entrance instructions, extension conflicts, accessibility and permission denial with real drivers and operators before implementation.',
+    reflect:'The experience needs to keep the promise made during discovery through arrival and checkout. A polished booking screen alone cannot resolve uncertainty about a physical space or a failed payment.',
+    test:'Run a task-based test with 5–6 drivers and parking operators. Measure unassisted search-to-booking completion, understanding of total price and booking status, and ability to recover from failed payment or locate the entrance. The project notes propose this validation; no measured results are claimed.'
   }
 ];

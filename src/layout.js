@@ -39,7 +39,6 @@ export function jagroDiagram(compact=false) {
   </div>`;
 }
 export function picture(p,prefix='',size='(min-width: 900px) 570px, 92vw',early=false){
-  if (p.slug==='jagro') return jagroDiagram(size==='160px');
   const file=prefix+'assets/portfolio/'+p.slug;
   return `<img src="${file}-640.webp" srcset="${file}-640.webp 640w, ${file}-1280.webp 1280w" sizes="${size}" width="${p.ratio[0]}" height="${p.ratio[1]}" loading="${early?'eager':'lazy'}" ${early?'fetchpriority="high"':''} decoding="async" alt="${esc(p.alt)}">`;
 }
