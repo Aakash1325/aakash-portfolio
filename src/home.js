@@ -1,5 +1,7 @@
-import {caseStudies as projects} from './case-studies.js';
+import {caseStudies} from './case-studies.js';
 import {base,email,linkedIn,github,resume,esc,icon,button,picture,documentPage} from './layout.js';
+
+const projects = [...caseStudies].sort((a,b) => Number(b.slug==='kamblis') - Number(a.slug==='kamblis'));
 
 function card(p,featured=false){
   return `<article class="card ${featured?'featured':''}" data-project="${p.slug}"><a href="projects/${p.slug}.html"><div class="card-image ${p.slug}">${picture(p)}</div><div class="card-copy"><div class="meta"><span>${p.kind}</span><span>${p.category}</span></div><h3>${p.name}</h3><p>${p.desc}</p><dl class="card-role"><dt>My role</dt><dd>${p.role}</dd><dt>Status</dt><dd>${p.status}</dd></dl><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><span class="case-link">Read case study ${icon('arrow')}</span></div></a></article>`;
