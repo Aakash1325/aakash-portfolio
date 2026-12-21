@@ -79,25 +79,29 @@ export const caseStudies = [
     test:'Give an agricultural buyer a company-discovery task in the approved test environment. Observe their first click, whether they complete it unassisted and where their interpretation of the navigation differs from ours.'
   },
   {
-    slug:'kamblis',name:'Kamblis',category:'Uniforms and linens marketplace',kind:'Professional work',status:'Public website',role:'Co-designer with one other designer',
-    title:'Helping buyers move between products and suppliers.',
-    desc:'I co-designed marketplace and member experiences with a fellow designer. A buyer can begin with an item or a business, so the interface needs to make both routes understandable.',
-    tags:['Marketplace UX','Collaborative design'],url:'https://www.kamblis.com/',action:'Visit Kamblis',ratio:[1440,900],
-    alt:'Kamblis marketplace homepage introducing its uniforms and linens network with member navigation and product search.',
-    context:'A uniform buyer might know the garment they need before they know a supplier. A buyer returning to a known business has the opposite starting point. Kamblis brings product discovery and business profiles into one network. I worked with another designer on the site redesign, Explore Members, member information and marketplace modules. Those areas were a shared design effort. The public site offers a way to inspect how the product positions its two audiences and how a visitor starts exploring.',
-    challenge:'When both a supplier and its products can be search results, how does a visitor tell which kind of information a route will return?',
-    flow:['Choose members or products','Narrow the category','Inspect a listing or business profile'],
-    flowLabel:'Retrospective map of marketplace discovery',
-    callouts:[['Members','A named member route serves people looking for a business.'],['Product search','The search label identifies the object of the query.'],['Industry positioning','Uniforms and linens define the network before the buyer begins browsing.']],
-    decisions:[
-      ['Keep products and members distinguishable','Member navigation and product search label two different intentions. Combining them in an unlabeled search might save space, but a buyer would have to inspect the results to understand what they searched.'],
-      ['Give the supplier a useful destination','A member profile carries business information a product thumbnail cannot. Our shared work connected discovery with the member experience so buyers could evaluate the business behind an offer.'],
-      ['Keep shared patterns recognizable','We co-designed marketplace and member interfaces. A consistent approach to titles, categories and detail links helps the two paths feel related while still letting each page prioritize its own content.']
+    slug:'kamblis',name:'Kamblis',category:'Uniforms and linens marketplace',kind:'Professional work',status:'Live marketplace',role:'Product co-designer and frontend contributor',
+    title:'How much should a buyer see before opening a product?',
+    desc:'I co-designed Kamblis from scratch with another designer. We gave uniform buyers two ways to start their search and tested the live marketplace with 15 colleagues and 7 customers.',
+    tags:['B2B marketplace','Usability testing','Responsive UI'],url:'https://kamblis.com/',action:'Visit Kamblis',ratio:[1440,900],
+    alt:'Kamblis homepage with a row of professionals in uniform, member navigation and a product search field.',
+    context:'Imagine sourcing lab coats for a hospital. You might know your supplier by name, or you might have only a garment specification. We needed to support both starting points. As requests for new features came in, I used prototypes to show management which controls would compete for space. We agreed to defer some requests and keep the most common decisions in view.',
+    challenge:'Can a buyer compare several coats without having to open every one?',
+    flow:['Start with a product or a member','Narrow the list by category','Check the details or send an inquiry'],
+    flowLabel:'Two ways into the marketplace',
+    callouts:[
+      ['Find a lab coat','The healthcare category contains 51 products in this capture. The count beside Lab Coats tells the buyer that four match before they select it.'],
+      ['Check a specific model','Open View Details on J2V_LBS_001. Photos, sizes and color appear over the grid, so closing the panel brings the buyer back to the same list.'],
+      ['Compare the specifications','Further down the panel, a buyer can check pocket style, minimum order quantity and lead time. Grouping the labels makes it easier to look for the same fact on the next coat.']
     ],
-    delivery:'I contributed to the site and marketplace modules alongside another designer. The public website is available to explore. Screen-level authorship beyond that shared scope is unassigned here.',
-    edge:'For future evaluation I would include a query with no products and a supplier with a long name. Can a buyer switch routes without losing their place?',
-    reflect:'A supplier profile can be as important a decision screen as a product detail page. I now look for both the item a buyer wants and the business they need to trust.',
-    test:'Ask one buyer to find a uniform product and another to find a supplier. Record whether each chooses the intended route, reaches a relevant detail page and can explain the next step.'
+    decisions:[
+      ['Let buyers choose what to search','Members leads to businesses and their profiles. Products leads to garments. A single switch saves space, but a buyer can miss the selected mode. The highlighted label needs to be clear before the first click.'],
+      ['Give repeat buyers a shortcut','Someone with a model code can send an inquiry from the card. A first-time buyer can open the details first. The extra click for specifications keeps the grid compact enough to scan several garments at once.'],
+      ['Keep the list behind the details','I wanted buyers to be able to dismiss a coat as quickly as they opened it. The overlay preserves their place in the list. Its cost is that long specifications need their own scroll area, particularly on a phone.']
+    ],
+    delivery:'Another designer and I split ownership by module and reviewed shared patterns together. I worked on member discovery, profiles, listings and inquiries. I built responsive interfaces in HTML, CSS and JavaScript and worked with backend developers to connect the screens to live data.',
+    reflect:'We evaluated the live site with 15 colleagues and 7 customers. Tasks included finding members, filtering products, comparing specifications and sending inquiries. In the internal review, colleagues needed fewer prompts to find details after I grouped the specifications under clear labels. That observation was qualitative.',
+    edge:'A label can be easy to find and still be wrong. In the captured lab coat listing, Fit Type shows a fabric weight and GSM Range shows a material. I would check the supplier record and field mapping before changing the layout.',
+    test:'Give buyers two coats and a delivery deadline. Ask which coat meets the weight and lead-time requirements, then record the fields they use, the panels they reopen and any help they need.'
   },
   {
     slug:'toodhu',name:'Toodhu',category:'Business collaboration software',kind:'Professional work',status:'Public website',role:'Co-designer with one other designer',

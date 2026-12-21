@@ -35,7 +35,7 @@ def section(text):
 
 def role(title,date,company):
  global y
- p('<b>'+title+'</b>','left',2);p(company,'left',2);p(date,'left',5)
+ p('<b>'+title+'</b>','left',2);p(company,'left',2);p(date,'left',3)
 def link(text,url):return '<link href="'+url+'" color="#246b51"><u>'+text+'</u></link>'
 base='https://aakash1325.github.io/aakash-portfolio/'
 p('Aakash P','name',3)
@@ -46,7 +46,7 @@ p('I design the screens apparel and trade teams use to read reports, manage bill
 p('Open to freelance engagements and full-time Product Designer or UI/UX opportunities where I can contribute and grow.','small',2)
 section('Experience')
 role('Junior Designer','Jul 2026 – Present','Jeevan Infotech India Pvt. Ltd.')
-for t in [link('<b>FITTEX.</b>',base+'projects/fittex.html')+' Designed the live apparel ERP website. Within the existing software, designed new screens and redesigned selected dashboards, reports, forms, and billing interfaces.',link('<b>NutaLink.</b>',base+'projects/nutalink.html')+' Sole UI/UX designer for this company-owned agricultural network. Created interactive prototypes and implemented the responsive frontend. The product is in testing.',link('<b>Kamblis</b>',base+'projects/kamblis.html')+' and '+link('<b>Toodhu.</b>',base+'projects/toodhu.html')+' Co-designed both products with another designer. On Kamblis, worked on member discovery and profiles. On Toodhu, contributed to business collaboration interfaces.','Translated requirements into task flows, reusable Figma components, and interface states. Worked with developers on responsive behavior and implementation details.']:
+for t in [link('<b>FITTEX.</b>',base+'projects/fittex.html')+' Designed the live apparel ERP website. Within the existing software, designed new screens and redesigned selected dashboards, reports, forms, and billing interfaces.',link('<b>NutaLink.</b>',base+'projects/nutalink.html')+' Sole UI/UX designer for this company-owned agricultural network. Created interactive prototypes and implemented the responsive frontend. The product is in testing.','<b>Kamblis.</b> Co-designed a B2B marketplace from scratch, built responsive interfaces and helped test the live site with 15 colleagues and 7 customers. '+link('View case study',base+'projects/kamblis.html'),link('<b>Toodhu.</b>',base+'projects/toodhu.html')+' Co-designed business collaboration interfaces with another designer.','Translated requirements into task flows, reusable Figma components, and interface states. Worked with developers on responsive behavior and implementation details.']:
  p('• &nbsp; '+t,gap=3)
 y-=4
 role('UI/UX Designer','Nov 2025 – Feb 2026','Vidmagin Innovations Pvt. Ltd.')
