@@ -539,3 +539,13 @@ html:has(#image-viewer[open]){overflow:hidden}
 .shooting-sky .actions .button:first-child{background:#c51d24;border-color:#c51d24;color:white}
 .shooting-sky .actions .button:first-child:hover,.shooting-sky .actions .button:first-child:focus-visible{background:#ececec;border-color:#ececec;color:#101112}
 .shooting-sky .wrap{display:flex;flex-direction:column;align-items:flex-start}
+/* Scroll-linked opening and text reveal; static fallback for unsupported browsers. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .aperture{height:250%;top:-75%;box-sizing:border-box;border-left:1px solid #c51d24;animation:aperture-open linear both;animation-timeline:scroll(root block);animation-range:0px 480px}
+    .manifesto h2{animation:practice-reveal linear both;animation-timeline:view(block);animation-range:entry 0% entry 90%}
+  }
+}
+@keyframes aperture-open{0%{width:2px;transform:translateX(-50%) rotate(-25deg);background:#e8e8e8}100%{width:75vw;transform:translateX(-50%) rotate(-25deg);background:#e8e8e8}}
+@keyframes practice-reveal{from{filter:blur(7px);opacity:.35;transform:translateY(18px)}to{filter:blur(0);opacity:1;transform:translateY(0)}}
+@media (max-width:700px){.aperture{animation:none;height:150%;top:-25%;transform:rotate(-25deg)}}
