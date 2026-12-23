@@ -516,3 +516,26 @@ html:has(#image-viewer[open]){overflow:hidden}
 .manifesto h2 span{background:linear-gradient(#c51d24,#c51d24) left bottom/100% 3px no-repeat;padding-bottom:.1em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .manifesto p{max-width:62ch;margin:0;font:600 clamp(1rem,1.4vw,1.2rem)/1.5 Oxanium,Arial,sans-serif}
 @media(max-width:700px){.manifesto{min-height:0;padding:64px 0 76px}.manifesto h2{margin:64px 0 28px;font-size:clamp(1.8rem,7.2vw,2.6rem)}.manifesto-meta{font-size:9px}}
+/* Process section: restrained monochrome and signal red */
+.approach-story{background:#101112;color:#f0f0f0}
+.story-eyebrow,.story-hint,.story-art-label{font-family:monospace;color:#b5b5b5}
+.story-eyebrow,.story-stages details,.story-stages details:last-child{border-color:#505050}
+.story-intro h2{text-transform:uppercase;color:#f0f0f0}
+.story-intro h2 em{color:#c51d24;font-style:normal;font-weight:700}
+.story-intro p:not(.story-eyebrow),.story-detail{color:#c9c9c9}
+.story-link{color:#fff;border-color:#c51d24}
+.story-stages summary{font-family:Oxanium,Arial,sans-serif;color:#ececec}
+.story-number,.story-plus{color:#d6333a}
+.story-art{border-color:#555;background:linear-gradient(#ffffff0c 1px,transparent 1px),linear-gradient(90deg,#ffffff0c 1px,transparent 1px),#19191c;background-size:40px 40px}
+.story-orbit{display:none}.story-route{stroke:#888}.story-trace{stroke:#c51d24}.story-points{fill:#c51d24}.story-cross{stroke:#f0f0f0}
+.story-link:focus-visible,.story-stages summary:focus-visible{outline-color:#fff}
+/* Closing section */
+.contact.shooting-sky{background:#101112;color:#eee;text-align:left;border-top:1px solid #555}
+.shooting-sky .starfield,.shooting-sky .star-control{display:none}
+.shooting-sky h2{margin-inline:0;max-width:14ch;font:700 clamp(2.8rem,6vw,5.8rem)/1.02 Oxanium,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.04em}
+.shooting-sky .wrap > p:first-of-type{margin-inline:0;color:#ccc}
+.shooting-sky .actions,.shooting-sky .social{justify-content:flex-start}
+.shooting-sky .email{color:#f1f1f1;text-decoration-color:#c51d24;text-underline-offset:.2em}
+.shooting-sky .actions .button:first-child{background:#c51d24;border-color:#c51d24;color:white}
+.shooting-sky .actions .button:first-child:hover,.shooting-sky .actions .button:first-child:focus-visible{background:#ececec;border-color:#ececec;color:#101112}
+.shooting-sky .wrap{display:flex;flex-direction:column;align-items:flex-start}
