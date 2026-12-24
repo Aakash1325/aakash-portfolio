@@ -443,3 +443,15 @@
   if (!facts.children.length || !lede.textContent) return;
   lede.classList.add('case-brief-lede'); copy.append(lede); brief.append(copy,facts); layout.before(brief);
 })();
+
+(() => {
+  const title = document.querySelector('body.case .case-head h1');
+  const section = document.querySelector('body.case .story > #challenge');
+  const label = section && section.querySelector('h2');
+  if (!title || !label || !title.textContent.trim()) return;
+  const display = document.createElement('div');
+  display.className = 'challenge-display';
+  display.setAttribute('aria-hidden', 'true');
+  display.textContent = title.textContent.trim();
+  label.after(display);
+})();
