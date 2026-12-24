@@ -248,7 +248,7 @@
   const bar = track.firstElementChild;
   Object.assign(panel.style, { width: 'min(230px, 60vw)', font: '500 18px/1.2 sans-serif' });
   Object.assign(track.style, { height: '1px', background: '#bbb', marginTop: '24px' });
-  Object.assign(bar.style, { display: 'block', height: '100%', background: '#0057ff', transformOrigin: 'left' });
+  Object.assign(bar.style, { display: 'block', height: '100%', background: '#0048d6', transformOrigin: 'left' });
   document.body.append(intro);
   bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
     duration: 2400, easing: 'ease-out', fill: 'both'
@@ -295,7 +295,7 @@
       if (/^\s+$/.test(part)) { fragment.append(part); return; }
       const word = document.createElement('i');
       word.style.fontStyle = 'normal';
-      if (decorated) word.style.background = 'linear-gradient(#0057FF,#0057FF) left bottom / 100% 1px no-repeat';
+      if (decorated) word.style.background = 'linear-gradient(#0048d6,#0048d6) left bottom / 100% 1px no-repeat';
       word.textContent = part;
       fragment.append(word);
       words.push(word);
