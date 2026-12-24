@@ -384,3 +384,40 @@
   field.addEventListener('pointerleave', hide);
   media.addEventListener('change', () => { if (!media.matches) hide(); });
 })();
+
+/* Competency navigation, built from the existing portfolio cards. */
+(() => {
+  const header = document.querySelector('body.home .site-nav');
+  const nav = header && header.querySelector('#main-nav');
+  const cards = document.querySelectorAll('#competencies .skill-grid > article');
+  if (!nav || !cards.length) return;
+  const mobileLink = document.createElement('a');
+  mobileLink.className = 'practice-mobile'; mobileLink.href = '#competencies'; mobileLink.textContent = 'Design competencies';
+  const trigger = document.createElement('button');
+  trigger.type = 'button'; trigger.className = 'practice-trigger'; trigger.setAttribute('aria-controls','practice-menu'); trigger.setAttribute('aria-expanded','false'); trigger.textContent = 'Design competencies +';
+  const panel = document.createElement('div');
+  panel.id = 'practice-menu'; panel.className = 'practice-panel'; panel.hidden = true;
+  const overview = document.createElement('a');
+  overview.className = 'practice-overview'; overview.href = '#competencies';
+  overview.innerHTML = '<small>WHAT I DO</small><strong>DESIGN COMPETENCIES</strong><p>These skills show up in my work.</p><span class="practice-label">OVERVIEW ↓</span>';
+  panel.append(overview);
+  cards.forEach((card,index) => {
+    const source = card.querySelector('a'); const heading = card.querySelector('h3'); const copy = card.querySelector('p');
+    if (!source || !heading || !copy) return;
+    const item = document.createElement('a'); item.className = 'practice-item'; item.href = source.getAttribute('href'); item.style.setProperty('--i',index+1);
+    const number = document.createElement('small'); number.textContent = String(index+1).padStart(2,'0');
+    const icon = card.querySelector('svg'); const title = document.createElement('strong'); title.textContent = heading.textContent;
+    const description = document.createElement('p'); description.textContent = copy.textContent;
+    const label = document.createElement('span'); label.className = 'practice-label'; label.textContent = 'Explore →';
+    item.append(number); if (icon) item.append(icon.cloneNode(true)); item.append(title,description,label); panel.append(item);
+  });
+  nav.prepend(mobileLink,trigger,panel);
+  const shade = document.createElement('div'); shade.className = 'practice-shade'; shade.hidden = true; document.body.append(shade);
+  const setOpen = open => { panel.hidden = !open; shade.hidden = !open; trigger.setAttribute('aria-expanded',String(open)); trigger.textContent = open ? 'Design competencies ×' : 'Design competencies +'; };
+  trigger.addEventListener('click',() => setOpen(panel.hidden));
+  panel.addEventListener('click',event => { if (event.target.closest('a')) setOpen(false); });
+  document.addEventListener('click',event => { if (!panel.hidden && !panel.contains(event.target) && event.target !== trigger) setOpen(false); });
+  document.addEventListener('keydown',event => { if (event.key === 'Escape' && !panel.hidden) { setOpen(false); trigger.focus(); } });
+  matchMedia('(max-width:1023px)').addEventListener('change',() => setOpen(false));
+  window.addEventListener('scroll',() => { if (!panel.hidden) setOpen(false); },{passive:true});
+})();
