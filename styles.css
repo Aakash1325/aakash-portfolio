@@ -564,3 +564,10 @@ html:has(#image-viewer[open]){overflow:hidden}
 body:has(.hero) .site-nav .nav-cta{background:linear-gradient(70deg,#e8e8e8 0 50%,#0057ff 50% 100%);background-size:250% 100%;background-position:100% 0;transition:background-position .32s cubic-bezier(.22,1,.36,1),color .2s}
 body:has(.hero) .site-nav .nav-cta:is(:hover,:focus-visible){background-image:linear-gradient(70deg,#e8e8e8 0 50%,#0057ff 50% 100%);background-size:250% 100%;background-position:0 0;color:#101112}
 @media (prefers-reduced-motion:reduce){body:has(.hero) .site-nav .nav-cta{transition:none}}
+
+/* Directional wipes echo the portfolio's aperture on interactive links. */
+.hero-actions a:first-child{background:linear-gradient(70deg,#e8e8e8 0 50%,#0057ff 50% 100%);background-size:250% 100%;background-position:100% 0;transition:background-position .32s cubic-bezier(.22,1,.36,1),color .2s}
+.hero-actions a:first-child:is(:hover,:focus-visible){background-image:linear-gradient(70deg,#e8e8e8 0 50%,#0057ff 50% 100%);background-size:250% 100%;background-position:0 0;color:#101112}
+body:has(.hero) .card .case-link{padding:4px 8px;margin-left:-8px;background:linear-gradient(70deg,rgba(0,87,255,.12) 0 50%,transparent 50% 100%);background-size:250% 100%;background-position:100% 0;transition:background-position .32s cubic-bezier(.22,1,.36,1)}
+body:has(.hero) .card a:is(:hover,:focus-visible) .case-link{background-position:0 0}
+@media (prefers-reduced-motion:reduce){.hero-actions a:first-child,body:has(.hero) .card .case-link{transition:none}}
