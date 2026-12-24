@@ -230,3 +230,40 @@
   }
   all('[data-year]').forEach(node=>node.textContent=new Date().getFullYear());
 })();
+
+// Visual introduction, skipped for reduced motion.
+;(() => {
+  if (!document.body.classList.contains('home')) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || scrollY > 40) return;
+  const intro = document.createElement('div');
+  intro.setAttribute('aria-hidden', 'true');
+  Object.assign(intro.style, {
+    position: 'fixed', inset: '0', zIndex: '9999', display: 'grid',
+    placeItems: 'center', background: '#f4f4f1', color: '#111',
+    pointerEvents: 'none'
+  });
+  intro.innerHTML = '<div><span>Aakash P</span><div><i></i></div></div>';
+  const panel = intro.firstElementChild;
+  const track = panel.lastElementChild;
+  const bar = track.firstElementChild;
+  Object.assign(panel.style, { width: 'min(230px, 60vw)', font: '500 18px/1.2 sans-serif' });
+  Object.assign(track.style, { height: '1px', background: '#bbb', marginTop: '24px' });
+  Object.assign(bar.style, { display: 'block', height: '100%', background: '#0057ff', transformOrigin: 'left' });
+  document.body.append(intro);
+  bar.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], {
+    duration: 2400, easing: 'ease-out', fill: 'both'
+  });
+  const wipe = intro.animate([
+    { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' },
+    { clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)' }
+    ], { duration: 900, delay: 2400, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'forwards' });
+  const events = ['keydown', 'pointerdown', 'wheel'];
+  const dismiss = () => {
+    intro.remove();
+    events.forEach(type => window.removeEventListener(type, dismiss));
+    clearTimeout(timer);
+  };
+  const timer = setTimeout(dismiss, 3400);
+  events.forEach(type => window.addEventListener(type, dismiss, { once: true, passive: true }));
+  wipe.onfinish = dismiss;
+})();
