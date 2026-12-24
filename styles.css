@@ -506,7 +506,7 @@ html:has(#image-viewer[open]){overflow:hidden}
 #image-viewer{overscroll-behavior:contain}
 #image-viewer img{max-height:none;width:100%;height:auto}
 #image-viewer form{position:sticky;top:0;z-index:1;background:white;padding-bottom:8px}
-:root{--accent:#b51d2b;--accent-hover:#851622;--mint:#fae9ea;--forest:#19191c;--r-sm:0px;--r-button:0px;--r-card:0px;--r-image:0px;--r-chip:0px}
+:root{--accent:#0057ff;--accent-hover:#003dcc;--mint:#fae9ea;--forest:#19191c;--r-sm:0px;--r-button:0px;--r-card:0px;--r-image:0px;--r-chip:0px}
 .case-head h1{font-family:Oxanium,Arial,sans-serif;font-weight:700;font-size:clamp(2.3rem,5vw,4.5rem);line-height:1.05;letter-spacing:-.04em;max-width:20ch}
 .story h2,.next-project h2{font-family:Oxanium,Arial,sans-serif;font-weight:700;letter-spacing:-.03em}
 .manifesto{background:#ececec;color:#111;min-height:72vh;padding:clamp(72px,8vw,128px) 0;border-bottom:1px solid #c7c7c7}
