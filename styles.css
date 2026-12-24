@@ -597,3 +597,15 @@ body:has(.hero) .card a:is(:hover,:focus-visible) .case-link{background-position
 #work .case-link{color:#8bb2ff}
 #work .card:hover .case-link,#work .card:focus-within .case-link{color:#fff}
 @media(max-width:1023px){#work .card>a{display:flex;flex-direction:column}#work .card-image{aspect-ratio:16/10;min-height:0}}
+
+/* Interactive competency diagrams */
+.skill-explorer{border:1px solid rgba(255,255,255,.4);margin:0 0 32px;background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px);background-size:64px 64px}
+.skill-display{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:16px;min-height:320px;padding:32px}
+.skill-display svg{grid-row:1/3;width:clamp(100px,16vw,220px);height:auto;justify-self:center;align-self:center;stroke-width:1}
+.skill-display h3{align-self:end;font-size:clamp(28px,3vw,48px);line-height:1;margin:0}.skill-display p{align-self:start;max-width:40ch}
+.skill-toggle{display:flex;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.4)}.skill-toggle button{border:0;border-right:1px solid rgba(255,255,255,.4);border-bottom:1px solid rgba(255,255,255,.4);color:#fff;padding:14px 18px;font:inherit;cursor:pointer;transition:background .25s,color .25s}
+.skill-toggle button[aria-pressed=true],.skill-toggle button:hover{background:#fff;color:#0057ff}.skill-toggle button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.skill-display svg{animation:skill-in .65s cubic-bezier(.22,1,.36,1)}.skill-display svg :is(path,rect,circle){animation:skill-stroke .9s ease-out}
+@keyframes skill-in{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}@keyframes skill-stroke{from{stroke-dasharray:100;stroke-dashoffset:100}to{stroke-dasharray:100;stroke-dashoffset:0}}
+@media(max-width:600px){.skill-display{grid-template-columns:1fr;grid-template-rows:auto;min-height:420px;align-content:center}.skill-display svg{grid-row:auto;width:120px}.skill-display h3,.skill-display p{align-self:auto}}
+@media(prefers-reduced-motion:reduce){.skill-display svg,.skill-display svg :is(path,rect,circle){animation:none}.skill-toggle button{transition:none}}
