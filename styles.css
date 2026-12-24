@@ -741,3 +741,6 @@ body.home #contact .contact-trace{display:none}
 @keyframes practice-item-in{from{opacity:0;filter:blur(4px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference){.practice-panel:not([hidden]){animation:practice-panel-in .35s ease both}.practice-panel:not([hidden])>*{animation:practice-item-in .45s ease both;animation-delay:calc(var(--i,0) * 45ms)}}
 @media(max-width:1023px){.practice-trigger{display:none!important}.practice-mobile{display:inline-flex!important}.practice-panel,.practice-shade{display:none!important}}
+
+/* Keep the dark competency panel legible over a light scrolled header. */
+.site-nav.on-film.scrolled .practice-panel a{color:#f2f2f2}
