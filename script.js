@@ -344,3 +344,5 @@
   });
   show(0);
 })();
+
+(()=>{const s=document.querySelector('.skill-explorer');if(!s)return;const b=[...s.querySelectorAll('button')],w=document.createElement('div'),mq=matchMedia('(prefers-reduced-motion: reduce)');s.before(w);w.append(s);let last=-1,on=false;const layout=()=>{s.style.position='';w.style.height='';on=!mq.matches&&s.offsetHeight+80<innerHeight;if(on){w.style.height=(s.offsetHeight+innerHeight*2.5)+'px';s.style.position='sticky';s.style.top='80px'}};const update=()=>{if(!on)return;const p=Math.max(0,Math.min(.999,(80-w.getBoundingClientRect().top)/(w.offsetHeight-s.offsetHeight))),i=Math.floor(p*b.length);if(i!==last){last=i;b[i].click();b[i].parentElement.scrollLeft=b[i].offsetLeft-b[0].offsetLeft}};addEventListener('resize',()=>{layout();update()});mq.addEventListener('change',()=>{layout();update()});addEventListener('scroll',update,{passive:true});layout();update()})();
