@@ -320,3 +320,27 @@
   addEventListener('resize', update);
   update();
 })();
+
+/* Interactive competency diagrams */
+(() => {
+  const grid = document.querySelector('#competencies .skill-grid');
+  if (!grid) return;
+  const cards = [...grid.querySelectorAll('article')];
+  if (!cards.length) return;
+  const stage = document.createElement('div');
+  stage.className = 'skill-explorer';
+  stage.innerHTML = '<div class="skill-display" aria-hidden="true"></div><div class="skill-toggle" role="group" aria-label="Explore competencies"></div>';
+  grid.before(stage);
+  const show = i => {
+    stage.firstElementChild.replaceChildren(...['svg', 'h3', 'p'].map(q => cards[i].querySelector(q).cloneNode(true)));
+    [...stage.lastElementChild.children].forEach((b, j) => b.setAttribute('aria-pressed', String(i === j)));
+  };
+  cards.forEach((card, i) => {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.textContent = card.querySelector('h3').textContent;
+    button.addEventListener('click', () => show(i));
+    stage.lastElementChild.append(button);
+  });
+  show(0);
+})();
