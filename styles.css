@@ -715,3 +715,7 @@ body.home #contact .social a{color:#fff}
 body.home #contact .wrap:after{content:"AAKASH P";display:block;width:100%;color:#101012;font:700 clamp(3.5rem,15vw,12rem)/.85 Oxanium,Arial,sans-serif;letter-spacing:-.06em;white-space:nowrap;text-align:center;margin-top:clamp(70px,10vw,140px)}
 body.home footer.footer{background:#124cc5;color:#fff;border-top:1px solid rgba(255,255,255,.35)}
 body.home footer.footer a{color:#fff}
+
+/* Pointer-reactive marks in the closing field. */
+body.home #contact .contact-trace{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body.home #contact .contact-trace{display:block;position:absolute;inset:0;pointer-events:none;z-index:0;opacity:0;transition:opacity .45s;background-image:linear-gradient(115deg,transparent 43%,rgba(255,255,255,.9) 44% 48%,transparent 49%);background-size:22px 22px;mask-image:radial-gradient(ellipse 125px 100px at var(--trace-x,0px) var(--trace-y,0px),#000,transparent);-webkit-mask-image:radial-gradient(ellipse 125px 100px at var(--trace-x,0px) var(--trace-y,0px),#000,transparent)}body.home #contact .contact-trace.is-visible{opacity:.85}body.home #contact .wrap{z-index:1}}
