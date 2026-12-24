@@ -754,3 +754,12 @@ body.home #contact .contact-trace{display:none}
 .case-brief .facts dt{font:700 9px/1.4 monospace;letter-spacing:.16em;text-transform:uppercase;color:#626262}
 .case-brief .facts dd{margin:0;font:400 15px/1.5 Arial,sans-serif;color:#19191c}
 @media(max-width:767px){.case-brief.wrap{grid-template-columns:1fr;gap:36px}.case-brief .facts>div{grid-template-columns:minmax(80px,.4fr) 1fr}}
+
+/* A dark problem statement field for each case study. */
+.case .story>#challenge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,6vw,80px);margin-inline:calc(50% - 50vw);padding:clamp(72px,10vw,144px) max(4vw,calc((100vw - 1312px)/2 + 64px));background:#101114;color:#f8f8fb;border:0;overflow:hidden}
+.case .story>#challenge>h2{grid-column:1/-1;color:#f8f8fb;margin:0 0 32px}
+.case .story>#challenge>.challenge-display{grid-column:1/-1;max-width:16ch;margin:0 0 48px;font:700 clamp(40px,7vw,88px)/.98 Oxanium,Arial,sans-serif;letter-spacing:-.035em;text-transform:uppercase;color:#f8f8fb}
+.case .story>#challenge>p:first-of-type:not(.meta){grid-column:1;max-width:42ch;font-size:clamp(18px,2vw,24px);line-height:1.35;color:#b8ceff}
+.case .story>#challenge>blockquote{grid-column:2;color:#e1e5ed;background:transparent;border-color:#4a79f7}
+@media(max-width:800px){.case .story>#challenge{display:block;padding:72px 24px}.case .story>#challenge>.challenge-display{font-size:clamp(36px,9vw,60px);margin-bottom:32px}.case .story>#challenge>blockquote{margin-top:32px}}
+@media print{.case .story>#challenge{margin:0;padding:16px 0;background:none;color:#111}.case .story>#challenge>h2,.case .story>#challenge>p:first-of-type:not(.meta),.case .story>#challenge>blockquote{color:#111}.case .story>#challenge>.challenge-display{display:none}}
