@@ -609,3 +609,6 @@ body:has(.hero) .card a:is(:hover,:focus-visible) .case-link{background-position
 @keyframes skill-in{from{opacity:0;transform:translateY(18px) scale(.92)}to{opacity:1;transform:none}}@keyframes skill-stroke{from{stroke-dasharray:100;stroke-dashoffset:100}to{stroke-dasharray:100;stroke-dashoffset:0}}
 @media(max-width:600px){.skill-display{grid-template-columns:1fr;grid-template-rows:auto;min-height:420px;align-content:center}.skill-display svg{grid-row:auto;width:120px}.skill-display h3,.skill-display p{align-self:auto}}
 @media(prefers-reduced-motion:reduce){.skill-display svg,.skill-display svg :is(path,rect,circle){animation:none}.skill-toggle button{transition:none}}
+
+@media(max-width:700px){.skill-toggle{flex-wrap:nowrap;overflow-x:auto}.skill-toggle button{flex:0 0 auto}}
+@media(prefers-reduced-motion:no-preference){.skill-display h3,.skill-display p{animation:skill-copy-in .5s cubic-bezier(.22,1,.36,1) both}@keyframes skill-copy-in{from{opacity:0;filter:blur(6px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}}
