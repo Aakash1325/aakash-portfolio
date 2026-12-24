@@ -242,11 +242,11 @@
     placeItems: 'center', background: '#f4f4f1', color: '#111',
     pointerEvents: 'none'
   });
-  intro.innerHTML = '<div><span>Aakash P</span><div><i></i></div></div>';
+  intro.className = 'site-intro'; intro.innerHTML = '<div><span>Aakash P</span><div><i></i></div></div>';
   const panel = intro.firstElementChild;
   const track = panel.lastElementChild;
   const bar = track.firstElementChild;
-  Object.assign(panel.style, { width: 'min(230px, 60vw)', font: '500 18px/1.2 sans-serif' });
+  Object.assign(panel.style, { width: 'min(320px, 80vw)', font: '700 clamp(32px, 5vw, 48px)/1 Oxanium, sans-serif' });
   Object.assign(track.style, { height: '1px', background: '#bbb', marginTop: '24px' });
   Object.assign(bar.style, { display: 'block', height: '100%', background: '#0048d6', transformOrigin: 'left' });
   document.body.append(intro);
