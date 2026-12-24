@@ -763,3 +763,6 @@ body.home #contact .contact-trace{display:none}
 .case .story>#challenge>blockquote{grid-column:2;color:#e1e5ed;background:transparent;border-color:#4a79f7}
 @media(max-width:800px){.case .story>#challenge{display:block;padding:72px 24px}.case .story>#challenge>.challenge-display{font-size:clamp(36px,9vw,60px);margin-bottom:32px}.case .story>#challenge>blockquote{margin-top:32px}}
 @media print{.case .story>#challenge{margin:0;padding:16px 0;background:none;color:#111}.case .story>#challenge>h2,.case .story>#challenge>p:first-of-type:not(.meta),.case .story>#challenge>blockquote{color:#111}.case .story>#challenge>.challenge-display{display:none}}
+
+/* Keep full-bleed sections from creating horizontal scroll. */
+body.case{overflow-x:clip}
