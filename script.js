@@ -346,3 +346,27 @@
 })();
 
 (()=>{const s=document.querySelector('.skill-explorer');if(!s)return;const b=[...s.querySelectorAll('button')],w=document.createElement('div'),mq=matchMedia('(prefers-reduced-motion: reduce)');s.before(w);w.append(s);let last=-1,on=false;const layout=()=>{s.style.position='';w.style.height='';on=!mq.matches&&s.offsetHeight+80<innerHeight;if(on){w.style.height=(s.offsetHeight+innerHeight*2.5)+'px';s.style.position='sticky';s.style.top='80px'}};const update=()=>{if(!on)return;const p=Math.max(0,Math.min(.999,(80-w.getBoundingClientRect().top)/(w.offsetHeight-s.offsetHeight))),i=Math.floor(p*b.length);if(i!==last){last=i;b[i].click();b[i].parentElement.scrollLeft=b[i].offsetLeft-b[0].offsetLeft}};addEventListener('resize',()=>{layout();update()});mq.addEventListener('change',()=>{layout();update()});addEventListener('scroll',update,{passive:true});layout();update()})();
+
+/* Case-study section progress */
+(() => {
+  const source = document.querySelector('.case .desktop-contents');
+  if (!source) return;
+  const targets = [...source.querySelectorAll('a[href^="#"]')].map(a => ({href:a.getAttribute('href'), label:a.textContent.trim(), el:document.getElementById(a.hash.slice(1))})).filter(item => item.el);
+  if (!targets.length) return;
+  const items = [{href:'#top', label:'Overview', el:document.documentElement}, ...targets];
+  const nav = document.createElement('nav'); nav.className = 'case-progress'; nav.setAttribute('aria-label','Case study sections');
+  const menu = document.createElement('div'); menu.className = 'case-progress-list'; menu.id = 'case-progress-list'; menu.hidden = true;
+  const button = document.createElement('button'); button.type = 'button'; button.className = 'case-progress-toggle'; button.setAttribute('aria-controls',menu.id); button.setAttribute('aria-expanded','false');
+  const number = i => String(i).padStart(2,'0');
+  const links = items.map((item,i) => {const a = document.createElement('a'); a.href = item.href; a.textContent = number(i) + '  ' + item.label; menu.append(a); return a;});
+  nav.append(menu,button); document.body.append(nav);
+  const setOpen = open => {menu.hidden = !open; button.setAttribute('aria-expanded',String(open));};
+  button.addEventListener('click',() => {const open = menu.hidden; setOpen(open); if (open) links[0].focus();});
+  menu.addEventListener('click',e => {if (e.target.closest('a')) setOpen(false);});
+  document.addEventListener('click',e => {if (!nav.contains(e.target)) setOpen(false);});
+  document.addEventListener('keydown',e => {if (e.key === 'Escape' && !menu.hidden) {setOpen(false); button.focus();}});
+  const update = () => {let current = 0; items.forEach((item,i) => {if (item.el.getBoundingClientRect().top <= innerHeight * .35) current = i;}); button.textContent = number(current) + ' / ' + number(items.length - 1) + ' - ' + items[current].label; links.forEach((a,i) => {if (i === current) a.setAttribute('aria-current','location'); else a.removeAttribute('aria-current');});};
+  let scheduled = false;
+  const schedule = () => {if (!scheduled) {scheduled = true; requestAnimationFrame(() => {scheduled = false; update();});}};
+  addEventListener('scroll',schedule,{passive:true}); addEventListener('resize',schedule); update();
+})();
