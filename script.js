@@ -370,3 +370,17 @@
   const schedule = () => {if (!scheduled) {scheduled = true; requestAnimationFrame(() => {scheduled = false; update();});}};
   addEventListener('scroll',schedule,{passive:true}); addEventListener('resize',schedule); update();
 })();
+
+/* Pointer-reactive closing marks. */
+(() => {
+  const field = document.querySelector('body.home #contact');
+  if (!field) return;
+  const media = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  const trace = document.createElement('div');
+  trace.className = 'contact-trace'; trace.setAttribute('aria-hidden', 'true'); field.prepend(trace);
+  let frame = 0, x = 0, y = 0;
+  const hide = () => { if (frame) cancelAnimationFrame(frame); frame = 0; trace.classList.remove('is-visible'); };
+  field.addEventListener('pointermove', (event) => { if (!media.matches || (event.pointerType !== 'mouse' && event.pointerType !== 'pen')) return; x = event.clientX; y = event.clientY; if (frame) return; frame = requestAnimationFrame(() => { const rect = field.getBoundingClientRect(); trace.style.setProperty('--trace-x', (x - rect.left) + 'px'); trace.style.setProperty('--trace-y', (y - rect.top) + 'px'); trace.classList.add('is-visible'); frame = 0; }); });
+  field.addEventListener('pointerleave', hide);
+  media.addEventListener('change', () => { if (!media.matches) hide(); });
+})();
