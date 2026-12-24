@@ -771,3 +771,16 @@ body.case{overflow-x:clip}
 @media print{.skip{display:none!important}.case .case-head{background:none!important}.case .case-head,.case .case-head *{color:#111!important;opacity:1!important;animation:none!important;transform:none!important;text-shadow:none!important}.case .opening-figure{opacity:1!important;animation:none!important;transform:none!important}}
 
 @media print{.case-progress{display:none!important}}
+
+/* A persistent case-study index alongside the remaining story. */
+.case .case-loop .story{counter-reset:case-section 1}
+@media screen and (min-width:801px){
+  .case .case-loop{display:grid;grid-template-columns:minmax(160px,.25fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);padding-block:clamp(80px,10vw,144px)}
+  .case .case-loop .contents{position:sticky;top:calc(var(--nav) + 24px);max-width:none;margin:0;align-self:start}
+  .case .case-loop .contents nav{display:grid;border:0}
+  .case .case-loop .contents nav strong{margin-bottom:20px;color:var(--accent)}
+  .case .case-loop .contents a{margin:0;padding:12px 16px;min-height:44px;border:0;border-left:1px solid #c5c5c5;font:600 14px/1.25 Oxanium,Arial,sans-serif;text-transform:uppercase}
+  .case .case-loop .contents a[aria-current]{border-left:2px solid var(--accent);color:var(--accent);padding-left:15px}
+  .case .case-loop .story{min-width:0}
+  .case .case-loop .story>section:first-child{margin-top:0}
+}
