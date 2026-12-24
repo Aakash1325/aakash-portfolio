@@ -784,3 +784,5 @@ body.case{overflow-x:clip}
   .case .case-loop .story{min-width:0}
   .case .case-loop .story>section:first-child{margin-top:0}
 }
+
+@media screen and (min-width:801px){.case .case-loop .contents{grid-column:1;grid-row:1}.case .case-loop .story{grid-column:2;grid-row:1}}
