@@ -554,3 +554,8 @@ html:has(#image-viewer[open]){overflow:hidden}
 @media (min-width:761px) and (max-width:1100px){.hero h1{font-size:7.5vw}}
 
 @media (min-width: 900px) { body.home { --nav: 46px; } body.home .nav-inner { width: calc(100% - 5vw); } }
+
+.manifesto { min-height: 100vh; min-height: 100svh; display: flex; }
+.manifesto > .wrap { display: flex; flex-direction: column; }
+.manifesto h2 { margin-top: auto; }
+.manifesto > .wrap > p { margin-bottom: auto; }
