@@ -769,3 +769,5 @@ body.case{overflow-x:clip}
 
 /* Print case headers in readable ink and omit the screen-only skip link. */
 @media print{.skip{display:none!important}.case .case-head{background:none!important}.case .case-head,.case .case-head *{color:#111!important;opacity:1!important;animation:none!important;transform:none!important;text-shadow:none!important}.case .opening-figure{opacity:1!important;animation:none!important;transform:none!important}}
+
+@media print{.case-progress{display:none!important}}
