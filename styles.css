@@ -616,3 +616,22 @@ body:has(.hero) .card a:is(:hover,:focus-visible) .case-link{background-position
 /* Geometric AP mark */ .brand-mark{content:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 27 8 5h3l7 22h-4l-1.5-5H6l-1.5 5H1zm6-9h4.5L9.25 10 7 18zM19 5h7c4 0 6 2.5 6 6.5S30 18 26 18h-3v9h-4V5zm4 4v5h3c1.5 0 2.2-.9 2.2-2.5S27.5 9 26 9h-3z'/%3E%3C/svg%3E");transition:transform .35s ease}
 
 @media(prefers-reduced-motion:no-preference){.buyer-step[open]>*:not(summary){animation:buyer-reveal .45s cubic-bezier(.22,1,.36,1) both}@keyframes buyer-reveal{from{opacity:0;transform:translateY(12px);filter:blur(4px)}to{opacity:1;transform:none;filter:blur(0)}}}
+
+/* Case-study hero: split editorial introduction and project image. */
+.case main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.case main > *{grid-column:1/-1}
+.case .case-head{grid-column:1/-1;grid-row:1;box-sizing:border-box;width:100%;max-width:none;min-height:600px;padding:clamp(64px,8vw,120px) 53% 64px clamp(24px,4vw,64px);background:linear-gradient(110deg,#101216 8%,#091839 54%,#174bb7 100%);color:#f4f5f7}
+.case .case-head .backlink,.case .case-identity,.case .case-identity span{color:#dce7ff;font:600 11px/1.4 monospace;letter-spacing:.12em;text-transform:uppercase}
+.case .case-head h1{color:#fff;font-family:Oxanium,Arial,sans-serif;font-size:clamp(32px,4.2vw,60px);line-height:1.02;letter-spacing:-.03em;text-transform:uppercase;max-width:18ch}
+.case .case-head .lede{color:#e5eaff;max-width:48ch;font-size:clamp(15px,1.4vw,19px);line-height:1.5}
+.case .case-head .facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px;padding:0;border:0}
+.case .case-head .facts div{border:1px solid rgba(255,255,255,.35);padding:8px 10px}
+.case .case-head .facts dt{color:#b7c7e9;font:600 9px/1.4 monospace;letter-spacing:.1em;text-transform:uppercase}
+.case .case-head .facts dd{color:#fff;font-size:12px;line-height:1.35}
+.case .case-head .button.secondary{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+.case .case-head .button.secondary:hover,.case .case-head .button.secondary:focus-visible{color:#101216;background:#fff;border-color:#fff}
+.case .opening-figure{grid-column:2;grid-row:1;z-index:1;align-self:center;box-sizing:border-box;width:auto;max-width:none;margin:0 clamp(24px,4vw,64px) 0 12px;padding:0}
+.case .opening-figure .screen-mat{border:1px solid rgba(255,255,255,.25);border-radius:0;box-shadow:0 24px 60px rgba(0,0,0,.3);overflow:hidden}
+.case .opening-figure figcaption{color:#dce7ff;font:500 10px/1.5 monospace;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:800px){.case main{display:block}.case .case-head{min-height:0;padding:64px 24px 32px}.case .case-head h1{font-size:clamp(32px,8vw,52px)}.case .opening-figure{width:100%;max-width:none;margin:0;padding:0 24px 48px;background:#123575}.case .opening-figure figcaption{margin-top:12px}}
+@media(prefers-reduced-motion:no-preference){.case .case-head h1,.case .opening-figure{animation:case-intro .7s cubic-bezier(.22,1,.36,1) both}@keyframes case-intro{from{opacity:.25;transform:translateY(18px)}to{opacity:1;transform:none}}}
