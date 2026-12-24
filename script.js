@@ -455,3 +455,6 @@
   display.textContent = title.textContent.trim();
   label.after(display);
 })();
+
+/* Keep the case index beside the sections after the challenge. */
+(() => { const layout = document.querySelector('body.case .story-layout'); if (!layout) return; const story = layout.querySelector(':scope > .story'); const contents = layout.querySelector(':scope > .contents'); const challenge = story && story.querySelector(':scope > #challenge'); if (!story || !contents || !challenge || story.firstElementChild !== challenge || !challenge.nextElementSibling) return; const tail = document.createElement('div'); tail.className = 'story'; while (challenge.nextSibling) tail.append(challenge.nextSibling); const loop = document.createElement('div'); loop.className = 'case-loop'; loop.append(contents, tail); story.after(loop); })();
