@@ -587,3 +587,13 @@ body:has(.hero) .card a:is(:hover,:focus-visible) .case-link{background-position
 @media(max-width:1023px){.site-nav.has-menu.open .menu-toggle svg{visibility:hidden}.site-nav.has-menu.open .menu-toggle:before,.site-nav.has-menu.open .menu-toggle:after{content:"";position:absolute;left:25%;top:50%;width:50%;height:1px;background:currentColor}.site-nav.has-menu.open .menu-toggle:before{transform:rotate(45deg)}.site-nav.has-menu.open .menu-toggle:after{transform:rotate(-45deg)}}
 @keyframes menu-in{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
 @media(prefers-reduced-motion:reduce){.site-nav.has-menu.open nav{animation:none}}
+
+/* Dark, image-led work panels */
+#work{background:#111;--ink:#f2f2f2;--body:#c4c4c4;--muted:#a8a8a8;--surface:#191919;--soft:#2a2a2a;--rule:1px solid #333;color:var(--body)}
+#work .cards{grid-template-columns:1fr}
+#work .card{grid-column:1/-1}
+#work .card>a{display:grid;grid-template-columns:1.2fr 1fr}
+#work .card-image{aspect-ratio:auto;min-height:350px}
+#work .case-link{color:#8bb2ff}
+#work .card:hover .case-link,#work .card:focus-within .case-link{color:#fff}
+@media(max-width:1023px){#work .card>a{display:flex;flex-direction:column}#work .card-image{aspect-ratio:16/10;min-height:0}}
