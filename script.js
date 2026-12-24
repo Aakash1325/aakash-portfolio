@@ -255,6 +255,7 @@
   });
   const wipe = intro.animate([
     { clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)' },
+    { clipPath: 'polygon(50% 0, 100% 0, 100% 50%, 50% 0)' },
     { clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)' }
     ], { duration: 900, delay: 2400, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'forwards' });
   const events = ['keydown', 'pointerdown', 'wheel'];
