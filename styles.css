@@ -549,3 +549,6 @@ html:has(#image-viewer[open]){overflow:hidden}
 @keyframes aperture-open{0%{width:2px;transform:translateX(-50%) rotate(-25deg);background:#e8e8e8}100%{width:75vw;transform:translateX(-50%) rotate(-25deg);background:#e8e8e8}}
 @keyframes practice-reveal{from{filter:blur(7px);opacity:.35;transform:translateY(18px)}to{filter:blur(0);opacity:1;transform:translateY(0)}}
 @media (max-width:700px){.aperture{animation:none;height:150%;top:-25%;transform:rotate(-25deg)}}
+
+.hero h1{white-space:normal}
+@media (min-width:761px) and (max-width:1100px){.hero h1{font-size:7.5vw}}
