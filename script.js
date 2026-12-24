@@ -421,3 +421,25 @@
   matchMedia('(max-width:1023px)').addEventListener('change',() => setOpen(false));
   window.addEventListener('scroll',() => { if (!panel.hidden) setOpen(false); },{passive:true});
 })();
+
+(() => {
+  const layout = document.querySelector('body.case .story-layout');
+  const lead = document.querySelector('body.case .case-head .lede');
+  const source = document.querySelector('body.case .case-head .facts');
+  if (!layout || !lead || !source) return;
+  const brief = document.createElement('section'); brief.className = 'case-brief wrap'; brief.setAttribute('aria-hidden','true');
+  const copy = document.createElement('div');
+  const label = document.createElement('span'); label.className = 'case-brief-label'; label.textContent = '// In short';
+  const lede = document.createElement('p'); lede.className = 'case-brief-lede'; lede.textContent = lead.textContent.trim();
+  copy.append(label,lede);
+  const facts = document.createElement('dl'); facts.className = 'facts';
+  Array.from(source.children).forEach(row => {
+    const name = row.querySelector('dt,span'); const value = row.querySelector('dd,strong');
+    if (!name || !value) return;
+    const item = document.createElement('div'); const dt = document.createElement('dt'); const dd = document.createElement('dd');
+    dt.textContent = name.textContent.trim(); dd.textContent = value.textContent.trim();
+    item.append(dt,dd); facts.append(item);
+  });
+  if (!facts.children.length || !lede.textContent) return;
+  brief.append(copy,facts); layout.before(brief);
+})();
