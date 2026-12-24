@@ -427,12 +427,12 @@
   const lead = document.querySelector('body.case .case-head .lede');
   const source = document.querySelector('body.case .case-head .facts');
   if (!layout || !lead || !source) return;
-  const brief = document.createElement('section'); brief.className = 'case-brief wrap'; brief.setAttribute('aria-hidden','true');
+  const brief = document.createElement('section'); brief.className = 'case-brief wrap';
   const copy = document.createElement('div');
   const label = document.createElement('span'); label.className = 'case-brief-label'; label.textContent = '// In short';
-  const lede = document.createElement('p'); lede.className = 'case-brief-lede'; lede.textContent = lead.textContent.trim();
-  copy.append(label,lede);
-  const facts = document.createElement('dl'); facts.className = 'facts';
+  const lede = lead;
+  copy.append(label);
+  const facts = document.createElement('dl'); facts.className = 'facts'; facts.setAttribute('aria-hidden','true');
   Array.from(source.children).forEach(row => {
     const name = row.querySelector('dt,span'); const value = row.querySelector('dd,strong');
     if (!name || !value) return;
@@ -441,5 +441,5 @@
     item.append(dt,dd); facts.append(item);
   });
   if (!facts.children.length || !lede.textContent) return;
-  brief.append(copy,facts); layout.before(brief);
+  lede.classList.add('case-brief-lede'); copy.append(lede); brief.append(copy,facts); layout.before(brief);
 })();
