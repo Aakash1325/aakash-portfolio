@@ -744,3 +744,13 @@ body.home #contact .contact-trace{display:none}
 
 /* Keep the dark competency panel legible over a light scrolled header. */
 .site-nav.on-film.scrolled .practice-panel a{color:#f2f2f2}
+
+/* Case-study overview, echoing the editorial reference layout. */
+.case-brief.wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,8vw,120px);padding-block:clamp(64px,8vw,120px)}
+.case-brief-label{display:block;font:700 10px/1.4 monospace;letter-spacing:.18em;text-transform:uppercase;color:#236bff}
+.case-brief-lede{max-width:22em;margin:28px 0 0;font:600 clamp(24px,2.8vw,42px)/1.12 Oxanium,Arial,sans-serif;letter-spacing:-.025em;color:#19191c}
+.case-brief .facts{display:block;margin:0;border-top:1px solid #19191c}
+.case-brief .facts>div{display:grid;grid-template-columns:minmax(90px,.4fr) 1fr;gap:20px;padding:18px 0;background:transparent;border:0;border-bottom:1px solid #c8c8c8}
+.case-brief .facts dt{font:700 9px/1.4 monospace;letter-spacing:.16em;text-transform:uppercase;color:#626262}
+.case-brief .facts dd{margin:0;font:400 15px/1.5 Arial,sans-serif;color:#19191c}
+@media(max-width:767px){.case-brief.wrap{grid-template-columns:1fr;gap:36px}.case-brief .facts>div{grid-template-columns:minmax(80px,.4fr) 1fr}}
