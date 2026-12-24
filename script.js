@@ -3,7 +3,7 @@
   const one = selector => document.querySelector(selector);
   const all = selector => [...document.querySelectorAll(selector)];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const mobile = matchMedia('(max-width: 760px)');
+  const mobile = matchMedia('(max-width: 1023px)');
   const header = one('.site-nav');
   const toggle = one('.menu-toggle');
   const nav = one('#main-nav');
