@@ -268,3 +268,55 @@
   events.forEach(type => window.addEventListener(type, dismiss, { once: true, passive: true }));
   wipe.onfinish = dismiss;
 })();
+
+// Scroll-linked manifesto reveal; the static version remains for reduced motion.
+(() => {
+  if (!document.body.classList.contains('home') || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const section = document.querySelector('.manifesto');
+  const heading = section?.querySelector('h2');
+  if (!heading) return;
+  const description = section.querySelector('p');
+  const stage = document.createElement('div');
+  section.before(stage);
+  stage.append(section);
+  stage.style.height = '220vh';
+  Object.assign(section.style, { position: 'sticky', top: '0', height: '100vh', boxSizing: 'border-box' });
+  heading.style.animation = 'none';
+  const walker = document.createTreeWalker(heading, NodeFilter.SHOW_TEXT);
+  const nodes = [], words = [];
+  let node;
+  while ((node = walker.nextNode())) nodes.push(node);
+  nodes.forEach(node => {
+    const decorated = node.parentElement !== heading;
+    if (decorated) node.parentElement.style.background = 'none';
+    const fragment = document.createDocumentFragment();
+    node.data.split(/(\s+)/).forEach(part => {
+      if (!part) return;
+      if (/^\s+$/.test(part)) { fragment.append(part); return; }
+      const word = document.createElement('i');
+      word.style.fontStyle = 'normal';
+      if (decorated) word.style.background = 'linear-gradient(#0057FF,#0057FF) left bottom / 100% 1px no-repeat';
+      word.textContent = part;
+      fragment.append(word);
+      words.push(word);
+    });
+    node.replaceWith(fragment);
+  });
+  heading.setAttribute('aria-label', heading.textContent.replace(/\s+/g, ' ').trim());
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const rect = stage.getBoundingClientRect();
+    const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - innerHeight)));
+    words.forEach((word, index) => {
+    const value = (progress - index / words.length) * words.length / 3 + 1.4;
+      word.style.opacity = Math.max(.12, Math.min(1, value));
+    });
+    if (description) description.style.opacity = Math.max(.12, Math.min(1, (progress - .75) * 4));
+  };
+  addEventListener('scroll', () => {
+    if (!queued) { queued = true; requestAnimationFrame(update); }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
