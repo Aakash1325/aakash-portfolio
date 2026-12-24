@@ -724,3 +724,20 @@ body.home #contact .contact-trace{display:none}
 .site-intro > div > span{display:block;text-transform:uppercase;letter-spacing:-.03em}
 .site-intro > div > span::after{content:"PRODUCT DESIGN / 01";display:block;margin-top:16px;font:700 8px/1 monospace;letter-spacing:.22em;color:#68717f}
 .site-intro > div > div{margin-top:8px!important}
+
+/* Competency navigation panel. */
+.practice-trigger{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0;border:0;color:inherit;font-weight:600}
+.practice-mobile{display:none!important}
+.practice-shade{position:fixed;inset:0;z-index:24;background:rgba(0,0,0,.55)}
+.practice-panel{position:absolute;top:100%;left:0;right:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-height:calc(100vh - var(--nav));overflow:auto;background:#101012;color:#f4f4f4;box-shadow:0 16px 40px #0005}
+.site-nav .practice-panel a{display:flex;flex-direction:column;align-items:flex-start;min-width:0;min-height:245px;padding:22px 16px;border-right:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none;transition:background .2s}
+.site-nav .practice-panel a:is(:hover,:focus-visible){background:#1b1d25}
+.practice-panel small{font:700 9px/1.2 monospace;letter-spacing:.22em;color:#82aaff}
+.practice-panel strong{font:700 clamp(13px,1.4vw,18px)/1.1 Oxanium,Arial,sans-serif;text-transform:uppercase;margin-top:auto}
+.practice-panel p{font:400 11px/1.4 Arial,sans-serif;margin:10px 0;color:#bbb}
+.practice-panel .practice-label{font:700 9px/1.2 monospace;letter-spacing:.16em;text-transform:uppercase;margin-top:12px}
+.practice-panel svg{width:28px;height:28px;margin:16px 0;stroke:currentColor}
+@keyframes practice-panel-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes practice-item-in{from{opacity:0;filter:blur(4px);transform:translateY(8px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){.practice-panel:not([hidden]){animation:practice-panel-in .35s ease both}.practice-panel:not([hidden])>*{animation:practice-item-in .45s ease both;animation-delay:calc(var(--i,0) * 45ms)}}
+@media(max-width:1023px){.practice-trigger{display:none!important}.practice-mobile{display:inline-flex!important}.practice-panel,.practice-shade{display:none!important}}
