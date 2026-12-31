@@ -1,0 +1,7 @@
+/* Animated competency instrument */
+.skill-display{position:relative;isolation:isolate}
+.skill-display:before{content:"";position:absolute;z-index:-1;left:5%;top:12%;width:39%;height:72%;border:1px solid #93b5ff;border-radius:14px;background:linear-gradient(0deg,transparent 49.5%,#ffffff22 50%,transparent 50.5%),linear-gradient(90deg,transparent 49.5%,#ffffff22 50%,transparent 50.5%),#101923;transform:rotate(-3deg)}
+.skill-display:after{content:"";position:absolute;z-index:-1;left:6%;top:18%;width:37%;height:1px;background:#8ab0ff;box-shadow:0 0 12px #0057ff;animation:skill-scan 3s ease-in-out infinite alternate}
+@keyframes skill-scan{to{top:78%}}
+@media(max-width:700px){.skill-display:before{left:6%;top:12px;width:88%;height:185px}.skill-display:after{left:8%;top:25px;width:84%;animation-name:skill-scan-mobile}@keyframes skill-scan-mobile{to{top:170px}}}
+@media(prefers-reduced-motion:reduce){.skill-display:after{animation:none}}
