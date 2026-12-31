@@ -53,3 +53,17 @@ body footer.footer>.wrap{width:min(1200px,calc(100% - 48px));flex-direction:row;
 @keyframes section-arrive{from{opacity:.35;filter:blur(5px);transform:translate3d(0,24px,0)}to{opacity:1;filter:blur(0);transform:translate3d(0,0,0)}}
 @supports (animation-timeline:view()){ @media (prefers-reduced-motion:no-preference){main>section:not(.hero):not(.approach-story) h2, .timeline>li, .education>div, .credentials li, .project-card{animation:section-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
 #experience .credentials li p{width:100%;margin:.65rem 0 0;text-align:left}
+
+/* Scroll-linked manifesto inversion; static when motion is reduced or unsupported. */
+@supports (animation-timeline:view()) {
+  @media (prefers-reduced-motion:no-preference) {
+    main>div:has(>.manifesto){view-timeline-name:--manifesto-wipe;view-timeline-axis:block}
+    main>div:has(>.manifesto)>.manifesto{isolation:isolate;overflow:hidden}
+    main>div:has(>.manifesto)>.manifesto::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:#fff;mix-blend-mode:difference;animation:manifesto-invert linear both;animation-timeline:--manifesto-wipe;animation-range:cover 55% cover 68%}
+    main>div:has(>.manifesto)>.manifesto::before{content:"";position:absolute;inset:0;z-index:6;pointer-events:none;background:#0057ff;animation:manifesto-cut linear both;animation-timeline:--manifesto-wipe;animation-range:cover 55% cover 68%}
+    main>div:has(>.manifesto)>.manifesto>.wrap{animation:manifesto-desaturate linear both;animation-timeline:--manifesto-wipe;animation-range:cover 53% cover 55%}
+    @keyframes manifesto-invert{from{clip-path:polygon(0 0,-35% 0,-10% 100%,0 100%)}to{clip-path:polygon(0 0,110% 0,135% 100%,0 100%)}}
+    @keyframes manifesto-cut{from{clip-path:polygon(-35% 0,-34% 0,-9% 100%,-10% 100%)}to{clip-path:polygon(109% 0,110% 0,135% 100%,134% 100%)}}
+    @keyframes manifesto-desaturate{to{filter:grayscale(1)}}
+  }
+}
