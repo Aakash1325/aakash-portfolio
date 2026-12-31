@@ -310,6 +310,7 @@
     const progress = Math.max(0, Math.min(1, -rect.top / Math.max(1, rect.height - innerHeight)));
     words.forEach((word, index) => {
     const value = (progress - index / words.length) * words.length / 3 + 1.4;
+      word.style.display = 'inline-block'; word.style.filter = 'blur(' + (8 * (1 - Math.max(0, Math.min(1, value)))) + 'px)';
       word.style.opacity = Math.max(.12, Math.min(1, value));
     });
     if (description) description.style.opacity = Math.max(.12, Math.min(1, (progress - .75) * 4));
