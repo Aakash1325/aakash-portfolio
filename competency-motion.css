@@ -39,3 +39,16 @@
 .footer a {color:#f5f7ff;text-decoration:none;border-bottom:1px solid #7d91a4;padding-bottom:.25rem}
 .footer a:hover,.footer a:focus-visible {border-color:#fff}
 @media(max-width:700px){#experience .wrap{grid-template-columns:1fr}.education,.credentials{grid-column:1}.education,.credentials ul{grid-template-columns:1fr}.timeline>li{grid-template-columns:1fr;gap:.5rem}.footer .wrap{align-items:start;flex-direction:column}}
+
+/* Layout refinements */
+#experience>.wrap{width:min(1200px,calc(100% - 48px));max-width:none;margin-inline:auto}
+#experience .wrap>h2{font-size:clamp(2rem,3.8vw,4rem);max-width:100%}
+#experience .timeline>li{display:grid;grid-template-columns:minmax(90px,.35fr) 1fr;border-left:0;padding:1.5rem 0 2rem}
+#experience .credentials li{align-items:flex-start;text-align:left}
+body footer.footer{background:#101820!important}
+body footer.footer>.wrap{width:min(1200px,calc(100% - 48px));flex-direction:row;align-items:flex-end;justify-content:space-between}
+@media(max-width:900px){#experience>.wrap{grid-template-columns:1fr}body footer.footer>.wrap{flex-direction:column;align-items:flex-start}}
+@media(max-width:700px){#experience .timeline>li{grid-template-columns:1fr;text-align:left}#experience .timeline>li>div,#experience .timeline ul{text-align:left}#experience .wrap>h2{text-align:left;text-transform:uppercase}}
+/* A shared, restrained entrance rhythm; static fallback when unsupported. */
+@keyframes section-arrive{from{opacity:.35;transform:translate3d(0,24px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
+@supports (animation-timeline:view()){ @media (prefers-reduced-motion:no-preference){main>section:not(.hero):not(.approach-story) h2, .timeline>li, .education>div, .credentials li, .project-card{animation:section-arrive linear both;animation-timeline:view();animation-range:entry 0% entry 70%}}}
