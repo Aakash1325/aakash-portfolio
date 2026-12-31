@@ -788,3 +788,5 @@ body.case{overflow-x:clip}
 @media screen and (min-width:801px){.case .case-loop .contents{grid-column:1;grid-row:1}.case .case-loop .story{grid-column:2;grid-row:1}}
 
 @media screen and (max-width:760px){.case .contents .desktop-contents{display:none}}
+
+/* Keep the mobile hero composed on short screens. */ @media(max-width:700px) and (max-height:650px){.hero h1{margin-top:clamp(0px,calc(150vh - 852px),100px)}}
