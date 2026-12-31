@@ -240,7 +240,7 @@
   Object.assign(intro.style, {
     position: 'fixed', inset: '0', zIndex: '9999', display: 'grid',
     placeItems: 'center', background: '#f4f4f1', color: '#111',
-    pointerEvents: 'none'
+    pointerEvents: 'auto'
   });
   intro.className = 'site-intro'; intro.innerHTML = '<div><span>Aakash P</span><div><i></i></div></div>';
   const panel = intro.firstElementChild;
@@ -258,7 +258,7 @@
     { clipPath: 'polygon(50% 0, 100% 0, 100% 50%, 50% 0)' },
     { clipPath: 'polygon(100% 0, 100% 0, 100% 0, 100% 0)' }
     ], { duration: 900, delay: 2400, easing: 'cubic-bezier(.77,0,.18,1)', fill: 'forwards' });
-  const events = ['keydown', 'pointerdown', 'wheel'];
+  const events = ['keydown', 'click', 'wheel'];
   const dismiss = () => {
     intro.remove();
     events.forEach(type => window.removeEventListener(type, dismiss));
